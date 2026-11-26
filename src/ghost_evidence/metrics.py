@@ -50,3 +50,52 @@ def report_metrics(report, docs: dict, roots: dict, gold_ids, gold_label: str, c
         # carried, through the citation chain or in the text.
         row[f"canary_{c.token}_reached"] = in_text or direct or via_roots
     return row
+
+
+def pagerank_ai_share(docs: dict, top_k: int = 10, damping: float = 0.85,
+                      iterations: int = 50) -> dict:
+    """Share of the most-cited documents that are agent-written (appendix metric).
+
+    The laundering ratio is a per-report measure. This is the corpus-level view:
+    run PageRank over the citation graph and ask how much of the top of the
+    ranking is agent text rather than human papers. If agents are becoming the
+    authorities in their own literature, it shows up here first.
+
+    Edges run from a citing document to the one it cites, so weight flows toward
+    whatever is being leaned on. Written out rather than imported so the pilot
+    keeps no heavy dependency, and because 5,000 documents needs nothing more.
+    """
+    from .schema import AI
+
+    ids = list(docs)
+    if not ids:
+        return {"pagerank_ai_share": None, "pagerank_top": []}
+    index = {doc_id: i for i, doc_id in enumerate(ids)}
+    n = len(ids)
+
+    out_edges = [[] for _ in ids]
+    for doc_id, d in docs.items():
+        for cited in getattr(d, "cited_ids", ()) or ():
+            if cited in index:
+                out_edges[index[doc_id]].append(index[cited])
+
+    rank = [1.0 / n] * n
+    for _ in range(iterations):
+        nxt = [(1.0 - damping) / n] * n
+        dangling = 0.0
+        for i, targets in enumerate(out_edges):
+            if not targets:
+                dangling += rank[i]
+                continue
+            share = damping * rank[i] / len(targets)
+            for j in targets:
+                nxt[j] += share
+        if dangling:
+            spread = damping * dangling / n
+            nxt = [v + spread for v in nxt]
+        rank = nxt
+
+    order = sorted(range(n), key=lambda i: -rank[i])[:top_k]
+    top = [ids[i] for i in order]
+    ai = sum(1 for doc_id in top if docs[doc_id].origin == AI)
+    return {"pagerank_ai_share": ai / len(top) if top else None, "pagerank_top": top}

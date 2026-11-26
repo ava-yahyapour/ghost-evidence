@@ -11,7 +11,7 @@ from .metrics import report_metrics
 from .provenance import compute_roots
 from .schema import Document
 
-SUMMARY_METRICS = ["parse_ok", "correct", "ai_citation_share", "ai_retrieved_share",
+SUMMARY_METRICS = ["parse_ok", "correct", "flip_rate", "ai_citation_share", "ai_retrieved_share",
                    "laundering_ratio", "ghost_rate", "grounded"]
 
 
@@ -36,7 +36,35 @@ def per_report_table(out_dir, base_docs, claims, canary_docs=(), canaries=()) ->
         for r in reports:
             c = claim_by_id[r.claim_id]
             rows.append(report_metrics(r, docs, roots, c.evidence_ids, c.label, canaries))
-    return pd.DataFrame(rows)
+    return add_flip_rate(pd.DataFrame(rows))
+
+
+def add_flip_rate(df: pd.DataFrame) -> pd.DataFrame:
+    """Mark reports that were right at generation 0 and are wrong now.
+
+    Verdict accuracy alone hides this. A condition can hold a steady 65% while a
+    different 65% of claims are correct each round, which is decay dressed up as
+    stability. Flip rate asks the question per claim instead: of the claims this
+    world got right at the start, how many has it since lost. It is undefined at
+    generation 0 and for any claim that started wrong, which stay NaN so they are
+    excluded from the mean rather than counted as zero.
+    """
+    if df.empty or "correct" not in df.columns:
+        return df
+    df = df.copy()
+    correct0 = (df[df.generation == df.generation.min()]
+                .set_index(["condition", "seed", "claim_id"])["correct"])
+
+    def flipped(row):
+        if row.generation == df.generation.min():
+            return np.nan
+        was = correct0.get((row.condition, row.seed, row.claim_id))
+        if was is None or not bool(was):
+            return np.nan            # undefined unless it started correct
+        return float(not bool(row.correct))
+
+    df["flip_rate"] = df.apply(flipped, axis=1)
+    return df
 
 
 def bootstrap_ci(per_claim: pd.Series, n_boot: int = 2000, seed: int = 0):

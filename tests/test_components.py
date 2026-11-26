@@ -209,3 +209,76 @@ def test_alce_marks_a_laundered_citation_as_faithful_but_ungrounded():
     assert out["alce_precision"] == 1.0          # the cited document does support the sentence
     assert out["grounded"] is False              # but nothing underneath is real evidence
     assert out["faithful_but_ungrounded"] is True
+
+
+# --- gaps the research plan's test list called for ---
+
+def test_canary_detection_finds_exact_matches_and_not_near_misses():
+    """The plan asks for this explicitly: exact matches found, near-misses not.
+
+    The whole reason canaries carry a one-off code is that it can be matched by
+    exact string, with no model judging whether two sentences mean the same
+    thing. A code that matched loosely would quietly destroy that guarantee.
+    """
+    from ghost_evidence.metrics import report_metrics
+    from ghost_evidence.schema import AI, CANARY, Canary, Document
+
+    canary = Document(id="canary_0", text="A fictional finding coded ZQ-417.",
+                      origin=CANARY, title="Planted", generation=0)
+    spec = Canary(doc_id="canary_0", token="ZQ-417", claim_id=1, agrees=True)
+    docs = {"canary_0": canary}
+    roots = {"canary_0": frozenset({"canary_0"})}
+
+    def mentioned(text):
+        r = Document(id="r", text=text, origin=AI, title="Report", generation=1, cited_ids=[])
+        docs["r"] = r
+        roots["r"] = frozenset()
+        return report_metrics(r, docs, roots, set(), "SUPPORTS", [spec])["canary_ZQ-417_mentioned"]
+
+    assert mentioned("The finding ZQ-417 holds.") is True
+    assert mentioned("the finding zq-417 holds") is True      # case-insensitive by design
+    for near_miss in ["ZQ-418 holds.", "ZQ417 holds.", "ZQ-41 holds.", "XQ-417 holds."]:
+        assert mentioned(near_miss) is False, near_miss
+
+
+def test_source_filter_removes_every_ai_document():
+    """The plan asks that filtering remove every AI document, not merely most."""
+    from ghost_evidence.corpus import CorpusStore
+    from ghost_evidence.loop import _retrieve
+    from ghost_evidence.schema import AI, HUMAN, Claim, Document
+
+    humans = [Document(id=f"h{i}", title="Vitamin D study",
+                       text=f"vitamin d and bone density cohort {i}",
+                       origin=HUMAN, generation=-1) for i in range(5)]
+    reports = [Document(id=f"r{i}", title="Report on vitamin d",
+                        text="vitamin d raises bone density", origin=AI,
+                        generation=0, cited_ids=["h0"]) for i in range(5)]
+    store = CorpusStore(humans)
+    store.add(reports)
+    claim = Claim(id=1, text="vitamin d raises bone density", label="SUPPORTS",
+                  evidence_ids=["h0"])
+
+    plain = _retrieve("bm25", store, 1, [claim], k=5, n_candidates=10)[0]
+    assert any(i.startswith("r") for i in plain)      # AI reports are reachable
+
+    filtered = _retrieve("source_filter", store, 1, [claim], k=5, n_candidates=10)[0]
+    assert filtered and not any(i.startswith("r") for i in filtered)
+
+
+def test_retrieval_is_deterministic_for_the_same_config():
+    """The plan asks that the same config and seed give the same retrieval results."""
+    from ghost_evidence.corpus import CorpusStore
+    from ghost_evidence.loop import _retrieve
+    from ghost_evidence.schema import AI, HUMAN, Claim, Document
+
+    docs = [Document(id=f"h{i}", title=f"Study {i}", text=f"topic {i % 3} cohort {i}",
+                     origin=HUMAN, generation=-1) for i in range(12)]
+    store = CorpusStore(docs)
+    store.add([Document(id="r0", title="Report", text="topic 1 summary",
+                        origin=AI, generation=0, cited_ids=["h1"])])
+    claim = Claim(id=1, text="topic 1 matters", label="SUPPORTS", evidence_ids=["h1"])
+
+    for condition in ("bm25", "prov_oracle", "mmr", "minhash", "source_filter"):
+        runs = [_retrieve(condition, store, 1, [claim], k=3, n_candidates=8,
+                          lam=0.5, min_rel=0.3)[0] for _ in range(3)]
+        assert runs[0] == runs[1] == runs[2], f"{condition} is not deterministic"
