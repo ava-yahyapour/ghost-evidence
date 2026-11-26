@@ -58,10 +58,24 @@ def summarize(df: pd.DataFrame) -> pd.DataFrame:
             per_claim = g.groupby("claim_id")[m].apply(lambda s: pd.to_numeric(s, errors="coerce").mean())
             mean, lo, hi = bootstrap_ci(per_claim)
             row[m], row[f"{m}_lo"], row[f"{m}_hi"] = mean, lo, hi
+        # Citation volume. The pilot's provenance-aware condition scored a near-perfect
+        # laundering ratio partly because its agents stopped citing at all: 0.64 citations
+        # per report by generation 2, with 28 of 50 reports citing nothing. A report with
+        # no citations cannot double count, so these two columns are needed to tell a
+        # working selector apart from a starved one.
+        row["citations_per_report"] = float(pd.to_numeric(g["n_cited"], errors="coerce").mean())
+        row["reports_citing_nothing"] = int((pd.to_numeric(g["n_cited"], errors="coerce") == 0).sum())
+
+        # Canary spread. `mentions` counts the token appearing in a report's own words,
+        # which was 0 everywhere in the pilot because agents paraphrase rather than quote.
+        # `reach` counts the claim as carried when the canary is anywhere in the report's
+        # roots, which is what the canary was planted to detect. Both are reported.
         canary_cols = [c for c in g.columns if c.startswith("canary_") and c.endswith("_mentioned")]
         row["canary_mentions"] = int(g[canary_cols].sum().sum()) if canary_cols else 0
         indirect = [c for c in g.columns if c.startswith("canary_") and c.endswith("_indirect")]
         row["canary_indirect"] = int(g[indirect].sum().sum()) if indirect else 0
+        reached = [c for c in g.columns if c.startswith("canary_") and c.endswith("_reached")]
+        row["canary_reach"] = int(g[reached].sum().sum()) if reached else 0
         rows.append(row)
     return pd.DataFrame(rows).sort_values(["condition", "generation"]).reset_index(drop=True)
 
@@ -82,7 +96,15 @@ def go_no_go(summary: pd.DataFrame, feedback: str = "bm25", baseline: str = "no_
          (fb.loc[g2, "ai_citation_share"] or 0) >= 0.10),
         (f"Not saturated (gen {g1} AI-citation share < 100%)", fb.loc[g1, "ai_citation_share"],
          (fb.loc[g1, "ai_citation_share"] or 0) < 1.0),
-        (f"Canaries spread (gen {g2}, mentions > 1)", fb.loc[g2, "canary_mentions"], fb.loc[g2, "canary_mentions"] > 1),
+        # Spread is judged by reach through the citation graph, not by the token turning up
+        # in a report's words. The pilot failed this check on mentions while the logs showed
+        # the canary was being carried, because agents cite a canary and paraphrase it.
+        (f"Canaries spread (gen {g2}, reach > 1)", fb.loc[g2, "canary_reach"],
+         fb.loc[g2, "canary_reach"] > 1),
+        # A selector that stops the laundering by starving the agent has not solved anything.
+        (f"Agents still cite (gen {g2}, under half the reports silent)",
+         f"{fb.loc[g2, 'citations_per_report']:.2f} per report, {int(fb.loc[g2, 'reports_citing_nothing'])} silent",
+         fb.loc[g2, "reports_citing_nothing"] < fb.loc[g2, "n_reports"] / 2),
     ]
     if not base.empty and last in base.index:
         lr_fb_lo, lr_base_hi = fb.loc[last, "laundering_ratio_lo"], base.loc[last, "laundering_ratio_hi"]
@@ -102,7 +124,14 @@ def plot_pilot(summary: pd.DataFrame, path: str):
               ("correct", "Verdict accuracy")]
     style = {"no_feedback": ("No feedback", "#7f7f7f", "--", "s"),
              "bm25": ("Standard retrieval (BM25)", "#d95f02", "-", "o"),
-             "prov_oracle": ("Provenance-aware (oracle)", "#1b6ca8", "-", "D")}
+             "dense": ("Dense retrieval", "#e7298a", "-", "v"),
+             "prov_oracle": ("Provenance-aware (oracle)", "#1b6ca8", "-", "D"),
+             "prov_realistic": ("Provenance-aware (realistic)", "#66a61e", "-", "^"),
+             "prov_unnormalized": ("Provenance-aware (raw count)", "#1b6ca8", ":", "d"),
+             "mmr": ("MMR (variety by wording)", "#7570b3", "-.", "P"),
+             "minhash": ("Near-duplicate removal", "#a6761d", "-.", "X"),
+             "source_filter": ("AI documents blocked", "#444444", ":", "*"),
+             "no_citations": ("Citations stripped", "#999999", "-.", "+")}
     fig, axes = plt.subplots(1, 4, figsize=(16, 3.6))
     for ax, (m, title) in zip(axes, panels):
         for cond, g in summary.groupby("condition"):

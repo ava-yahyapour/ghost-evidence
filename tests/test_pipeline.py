@@ -24,7 +24,16 @@ def test_end_to_end_with_mock_engine(scifact_dir, tmp_path):
     assert (nf.ai_citation_share.fillna(0) == 0).all()          # no reports re-enter the corpus
     assert fb[fb.generation == 2].ai_citation_share.iloc[0] > 0  # feedback lets agents cite reports
     assert fb.parse_ok.min() == 1.0
-    assert len(go_no_go(s)) == 6
+    checks = go_no_go(s)
+    names = " | ".join(name for name, _, _ in checks)
+    assert len(checks) == 7
+    # Spread must be judged by reach through the citation graph, not by the token
+    # appearing in a report's words; the pilot failed on the latter while the logs
+    # showed the canary was being carried.
+    assert "reach" in names and "mentions" not in names
+    # A selector that stops laundering by starving the agent has not solved anything,
+    # so citation volume is a check in its own right.
+    assert "still cite" in names
 
 
 def test_runs_resume_from_saved_generations(scifact_dir, tmp_path):
