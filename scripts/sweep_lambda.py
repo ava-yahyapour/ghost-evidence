@@ -30,6 +30,10 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--engine", default="mock", choices=["vllm", "hf", "mock"])
     p.add_argument("--model", default="Qwen/Qwen2.5-7B-Instruct")
+
+    p.add_argument("--dtype", default="auto",
+
+                       help="half on a free T4, which has no bfloat16; auto elsewhere")
     p.add_argument("--data-dir", default="data")
     p.add_argument("--out-dir", default="runs/sweep")
     p.add_argument("--n-claims", type=int, default=50)
@@ -42,7 +46,7 @@ def main():
     corpus = load_corpus(args.data_dir)
     claims = select_claims(load_claims(args.data_dir), args.n_claims)
     canary_docs, canaries = make_canaries(corpus, claims, args.n_canaries)
-    engine = make_engine(args.engine, args.model, cache_path=f"{args.out_dir}/llm_cache.sqlite")
+    engine = make_engine(args.engine, args.model, cache_path=f"{args.out_dir}/llm_cache.sqlite", dtype=args.dtype)
 
     rows = []
     for keep_top in args.keep_tops:

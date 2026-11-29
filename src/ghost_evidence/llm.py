@@ -29,10 +29,12 @@ class MockEngine:
 
 
 class VLLMEngine:
-    def __init__(self, model: str, max_model_len: int = 8192, gpu_memory_utilization: float = 0.90, **kwargs):
+    def __init__(self, model: str, max_model_len: int = 8192, gpu_memory_utilization: float = 0.90,
+                 dtype: str = "auto", **kwargs):
         from vllm import LLM  # imported here so tests run without a GPU
         self.name = model
-        self.llm = LLM(model=model, max_model_len=max_model_len,
+        # dtype="half" is required on a T4, which has no bfloat16 support.
+        self.llm = LLM(model=model, max_model_len=max_model_len, dtype=dtype,
                        gpu_memory_utilization=gpu_memory_utilization, **kwargs)
 
     def generate(self, conversations, seed: int = 0, temperature: float = 0.7, max_tokens: int = 400):
@@ -98,13 +100,20 @@ class CachedEngine:
         return [found[k] for k in keys]
 
 
-def make_engine(kind: str, model: str = "", cache_path: str = ""):
+def make_engine(kind: str, model: str = "", cache_path: str = "", **kwargs):
+    """Build an engine. Extra keyword arguments go through to vLLM or transformers.
+
+    The one that matters in practice is dtype. A free Colab T4 is Turing and has
+    no bfloat16, which is what Qwen's config asks for, so a plain load can fail
+    with a compute-capability error. Pass dtype="half" on a T4. An A100 or L4
+    needs nothing.
+    """
     if kind == "mock":
         engine = MockEngine()
     elif kind == "vllm":
-        engine = VLLMEngine(model)
+        engine = VLLMEngine(model, **kwargs)
     elif kind == "hf":
-        engine = HFEngine(model)
+        engine = HFEngine(model, **{k: v for k, v in kwargs.items() if k == "batch_size"})
     else:
         raise ValueError(f"unknown engine {kind!r}; use vllm, hf or mock")
     return CachedEngine(engine, cache_path) if cache_path else engine

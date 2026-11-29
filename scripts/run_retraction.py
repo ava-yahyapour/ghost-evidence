@@ -36,6 +36,10 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--engine", default="mock", choices=["vllm", "hf", "mock"])
     p.add_argument("--model", default="Qwen/Qwen2.5-7B-Instruct")
+
+    p.add_argument("--dtype", default="auto",
+
+                       help="half on a free T4, which has no bfloat16; auto elsewhere")
     p.add_argument("--data-dir", default=None)
     p.add_argument("--out-dir", default="runs/retraction")
     p.add_argument("--n-claims", type=int, default=50)
@@ -63,7 +67,7 @@ def main():
         "retract_at": a.retract_at, "n_canaries": a.n_canaries,
     }, indent=1))
 
-    engine = make_engine(a.engine, a.model, cache_path=str(out / "llm_cache.sqlite"))
+    engine = make_engine(a.engine, a.model, cache_path=str(out / "llm_cache.sqlite"), dtype=a.dtype)
     cfg = RunConfig(out_dir=str(out), conditions=a.conditions, seeds=a.seeds,
                     generations=a.generations, lam=a.lam, min_rel=a.min_rel,
                     retract_canaries_at=a.retract_at)

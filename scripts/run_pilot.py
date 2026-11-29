@@ -24,6 +24,10 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--engine", default="vllm", choices=["vllm", "hf", "mock"])
     p.add_argument("--model", default="Qwen/Qwen2.5-7B-Instruct")
+
+    p.add_argument("--dtype", default="auto",
+
+                       help="half on a free T4, which has no bfloat16; auto elsewhere")
     p.add_argument("--data-dir", default="", help="folder with corpus.jsonl; downloaded if empty")
     p.add_argument("--out-dir", default="runs/pilot")
     p.add_argument("--n-claims", type=int, default=50)
@@ -49,7 +53,7 @@ def main():
     (out / "claims.json").write_text(json.dumps([c.__dict__ for c in claims], indent=1))
     (out / "canaries.json").write_text(json.dumps([c.__dict__ for c in canaries], indent=1))
 
-    engine = make_engine(a.engine, a.model, cache_path=str(out / "llm_cache.sqlite"))
+    engine = make_engine(a.engine, a.model, cache_path=str(out / "llm_cache.sqlite"), dtype=a.dtype)
     cfg = RunConfig(out_dir=str(out), conditions=a.conditions, seeds=a.seeds,
                     generations=a.generations, k=a.k, temperature=a.temperature,
                     lam=a.lam, keep_top=a.keep_top, min_rel=a.min_rel)
