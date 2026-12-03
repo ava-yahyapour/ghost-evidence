@@ -49,6 +49,7 @@ export HF_HOME="${SLURM_SUBMIT_DIR}/.hf"
 export HF_HUB_OFFLINE=1                  # fail loudly rather than hanging with no internet
 export TOKENIZERS_PARALLELISM=false
 
+module load Python/3.10.15 2>/dev/null || true
 source "${SLURM_SUBMIT_DIR}/.venv/bin/activate"
 cd "${SLURM_SUBMIT_DIR}"
 

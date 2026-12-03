@@ -17,9 +17,37 @@ export HF_HOME="${PROJECT}/.hf"
 
 echo "project: $PROJECT"
 
-# Clusters use environment modules rather than a system Python.
-# Check what is there with: module avail
-module load python 2>/dev/null || echo "no python module; using system python3"
+# Clusters use environment modules rather than a system Python. The default
+# python3 on Empire AI Alpha is 3.9, which this project does not support.
+# Find what is available with: module spider python
+module load Python/3.10.15 2>/dev/null \
+  || module load python/3.11 2>/dev/null \
+  || module load python3 2>/dev/null \
+  || echo "no python module loaded; falling back to system python3"
+
+PYVER=$(python3 -c 'import sys; print("%d.%d" % sys.version_info[:2])')
+echo "python: $PYVER  ($(command -v python3))"
+python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3,10) else 1)' || {
+  echo
+  echo "ERROR: this project needs Python 3.10 or newer, found $PYVER."
+  echo "Run 'module spider python' and load a newer one, then run this script again."
+  exit 1
+}
+
+# This job needs roughly 25GB: the model is about 15GB, vLLM about 3GB, plus
+# SciFact and the run outputs. Check before spending twenty minutes downloading.
+NEED_GB=25
+AVAIL_GB=$(df -BG --output=avail "$PROJECT" 2>/dev/null | tail -1 | tr -dc '0-9')
+if [ -n "${AVAIL_GB:-}" ] && [ "$AVAIL_GB" -lt "$NEED_GB" ]; then
+  echo "WARNING: only ${AVAIL_GB}GB free here, and about ${NEED_GB}GB is needed."
+fi
+if command -v quota >/dev/null 2>&1; then
+  echo "=== your quota ==="
+  quota -s 2>/dev/null || true
+  echo "If the space column has a * you are over the soft quota. Free space or"
+  echo "move this project to scratch before continuing."
+  echo
+fi
 
 python3 -m venv .venv
 source .venv/bin/activate
