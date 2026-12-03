@@ -49,8 +49,20 @@ if command -v quota >/dev/null 2>&1; then
   echo
 fi
 
-python3 -m venv .venv
+# --clear matters. An existing .venv keeps whichever interpreter built it, so a
+# venv created before the right module was loaded stays on the old Python and
+# pip then refuses the install with a confusing version error.
+python3 -m venv --clear .venv
 source .venv/bin/activate
+
+VENV_VER=$(python -c 'import sys; print("%d.%d" % sys.version_info[:2])')
+echo "venv python: $VENV_VER  ($(command -v python))"
+python -c 'import sys; sys.exit(0 if sys.version_info >= (3,10) else 1)' || {
+  echo "ERROR: the virtual environment is on Python $VENV_VER, not 3.10+."
+  echo "Run 'rm -rf .venv', load the right module, and try again."
+  exit 1
+}
+
 python -m pip install -q --upgrade pip
 
 echo "=== installing ==="
