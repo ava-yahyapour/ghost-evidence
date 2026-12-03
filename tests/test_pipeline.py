@@ -66,3 +66,34 @@ def test_cache_avoids_repeat_calls(tmp_path):
     a = eng.generate(conv, seed=1)
     b = eng.generate(conv, seed=1)
     assert a == b and Counting.calls == 1
+
+
+def test_sweep_script_runs_end_to_end(tmp_path, scifact_dir):
+    """The sweep script had four bugs that only a real invocation would catch.
+
+    It never downloaded SciFact, called make_canaries and per_report_table with
+    their arguments in the wrong order, and opened its cache before creating the
+    directory holding it. Unit tests on the library missed all four, because the
+    faults were in the script's wiring. So the script is run for real here.
+    """
+    import os
+    from pathlib import Path
+    import subprocess
+    import sys
+
+    env = dict(os.environ)
+    env["PYTHONPATH"] = str(Path(__file__).resolve().parents[1] / "src")
+    out = tmp_path / "sweep"
+    result = subprocess.run(
+        [sys.executable, str(Path(__file__).resolve().parents[1] / "scripts" / "sweep_lambda.py"),
+         "--engine", "mock", "--data-dir", str(scifact_dir), "--n-claims", "6",
+         "--generations", "2", "--lams", "0.25", "1.0", "--keep-tops", "0", "1",
+         "--out-dir", str(out)],
+        capture_output=True, text=True, env=env,
+    )
+    assert result.returncode == 0, result.stderr[-2000:]
+    assert (out / "sweep.csv").exists()
+    header = (out / "sweep.csv").read_text().splitlines()[0]
+    for column in ("lam", "keep_top", "laundering_ratio", "grounded",
+                   "citations_per_report", "reports_citing_nothing"):
+        assert column in header

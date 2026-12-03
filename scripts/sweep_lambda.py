@@ -21,7 +21,8 @@ import json
 from pathlib import Path
 
 from ghost_evidence.analyze import per_report_table, summarize
-from ghost_evidence.data import load_claims, load_corpus, make_canaries, select_claims
+from ghost_evidence.data import (download_scifact, load_claims, load_corpus,
+                                 make_canaries, select_claims)
 from ghost_evidence.llm import make_engine
 from ghost_evidence.loop import RunConfig, run
 
@@ -34,7 +35,8 @@ def main():
     p.add_argument("--dtype", default="auto",
 
                        help="half on a free T4, which has no bfloat16; auto elsewhere")
-    p.add_argument("--data-dir", default="data")
+    p.add_argument("--data-dir", default=None,
+                   help="downloads SciFact when omitted")
     p.add_argument("--out-dir", default="runs/sweep")
     p.add_argument("--n-claims", type=int, default=50)
     p.add_argument("--n-canaries", type=int, default=2)
@@ -43,9 +45,12 @@ def main():
     p.add_argument("--keep-tops", type=int, nargs="+", default=[0, 1])
     args = p.parse_args()
 
-    corpus = load_corpus(args.data_dir)
-    claims = select_claims(load_claims(args.data_dir), args.n_claims)
-    canary_docs, canaries = make_canaries(corpus, claims, args.n_canaries)
+    out = Path(args.out_dir)
+    out.mkdir(parents=True, exist_ok=True)      # the cache file is opened inside it
+    data_dir = Path(args.data_dir) if args.data_dir else download_scifact("data")
+    corpus = load_corpus(data_dir)
+    claims = select_claims(load_claims(data_dir), args.n_claims)
+    canary_docs, canaries = make_canaries(claims, {d.id: d for d in corpus}, args.n_canaries)
     engine = make_engine(args.engine, args.model, cache_path=f"{args.out_dir}/llm_cache.sqlite", dtype=args.dtype)
 
     rows = []
@@ -62,19 +67,17 @@ def main():
             )
             print(f"\n=== lambda={lam} keep_top={keep_top} ===")
             run(cfg, engine, corpus, claims, canary_docs, canaries)
-            table = per_report_table(cfg.out_dir, claims, canaries, corpus, canary_docs)
-            last = [r for r in table if r["generation"] == args.generations - 1]
-            if not last:
+            table = per_report_table(cfg.out_dir, corpus, claims, canary_docs, canaries)
+            last = table[table["generation"] == args.generations - 1]
+            if last.empty:
                 continue
-            lr = [r["laundering_ratio"] for r in last if r["laundering_ratio"] is not None]
-            cites = [r["n_cited"] for r in last]
             rows.append({
                 "lam": lam,
                 "keep_top": keep_top,
-                "laundering_ratio": sum(lr) / len(lr) if lr else None,
-                "grounded": sum(bool(r["grounded"]) for r in last) / len(last),
-                "citations_per_report": sum(cites) / len(cites),
-                "reports_citing_nothing": sum(1 for c in cites if c == 0),
+                "laundering_ratio": last["laundering_ratio"].mean(),
+                "grounded": last["grounded"].astype(bool).mean(),
+                "citations_per_report": last["n_cited"].mean(),
+                "reports_citing_nothing": int((last["n_cited"] == 0).sum()),
             })
 
     out = Path(args.out_dir)
