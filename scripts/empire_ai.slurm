@@ -6,10 +6,11 @@
 #
 # BEFORE THE FIRST SUBMISSION, three things:
 #
-# 1. Find your account name. Every job must name one.
-#        sacctmgr show user $USER format=user,cluster,account%30,QOS%50
-#    It looks like su_<PIusername>_<tag>, e.g. su_jsmith_llm. Put it below.
-#    The QOS values come from Empire AI's own tier pages; ask the admins.
+# 1. Find your account name. Every job must name one. The quickest way is to
+#    look at a job you have already run on this cluster:
+#        sacct -u $USER --format=JobID,Account,Partition,QOS,State --starttime=2026-01-01
+#    Take the Account column and put it below. If sacctmgr shows nothing for
+#    your user, that does not mean you have no allocation; check sacct first.
 #
 # 2. Pre-download the model and the data on the LOGIN node, not here.
 #    Compute nodes usually have no internet, so a job that tries to download
@@ -26,9 +27,10 @@
 # Cancel:   scancel <jobid>
 
 #SBATCH --job-name=ghost-evidence
-#SBATCH --account=CHANGE_ME              # su_<PIusername>_<tag>, from sacctmgr above
+#SBATCH --account=CHANGE_ME              # the Account column from the sacct command above
 #SBATCH --partition=alpha
-#SBATCH --qos=CHANGE_ME                  # ask the Empire AI admins which tier you have
+# QOS is optional here. Add it only if a submission is rejected asking for one:
+# #SBATCH --qos=<your tier>
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
