@@ -75,6 +75,11 @@ def test_sweep_script_runs_end_to_end(tmp_path, scifact_dir):
     their arguments in the wrong order, and opened its cache before creating the
     directory holding it. Unit tests on the library missed all four, because the
     faults were in the script's wiring. So the script is run for real here.
+
+    It also swept the wrong setting. Its own docstring said it varied the
+    relevance floor, but the grid only varied lambda and keep_top, so the run
+    that was meant to choose the fix could not see the fix. min_rel is now a
+    swept axis and a column, which is what this test pins down.
     """
     import os
     from pathlib import Path
@@ -87,13 +92,14 @@ def test_sweep_script_runs_end_to_end(tmp_path, scifact_dir):
     result = subprocess.run(
         [sys.executable, str(Path(__file__).resolve().parents[1] / "scripts" / "sweep_lambda.py"),
          "--engine", "mock", "--data-dir", str(scifact_dir), "--n-claims", "6",
-         "--generations", "2", "--lams", "0.25", "1.0", "--keep-tops", "0", "1",
-         "--out-dir", str(out)],
+         "--generations", "2", "--lams", "0.25", "1.0", "--min-rels", "0", "0.5",
+         "--keep-tops", "1", "--out-dir", str(out)],
         capture_output=True, text=True, env=env,
     )
     assert result.returncode == 0, result.stderr[-2000:]
     assert (out / "sweep.csv").exists()
-    header = (out / "sweep.csv").read_text().splitlines()[0]
-    for column in ("lam", "keep_top", "laundering_ratio", "grounded",
+    lines = (out / "sweep.csv").read_text().splitlines()
+    for column in ("lam", "min_rel", "keep_top", "laundering_ratio", "grounded",
                    "citations_per_report", "reports_citing_nothing"):
-        assert column in header
+        assert column in lines[0]
+    assert len(lines) == 1 + 4          # two lambdas by two floors, every cell filled
