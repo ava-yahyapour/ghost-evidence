@@ -4,19 +4,13 @@
 # This is nothing like Colab. There is no notebook and no "run cell". You submit
 # a job, it waits in a queue, it runs without you, and you read the log afterwards.
 #
-# BEFORE THE FIRST SUBMISSION, three things:
+# BEFORE THE FIRST SUBMISSION, two things:
 #
-# 1. Find your account name. Every job must name one. The quickest way is to
-#    look at a job you have already run on this cluster:
-#        sacct -u $USER --format=JobID,Account,Partition,QOS,State --starttime=2026-01-01
-#    Take the Account column and put it below. If sacctmgr shows nothing for
-#    your user, that does not mean you have no allocation; check sacct first.
-#
-# 2. Pre-download the model and the data on the LOGIN node, not here.
+# 1. Pre-download the model and the data on the LOGIN node, not here.
 #    Compute nodes usually have no internet, so a job that tries to download
 #    will fail after queueing. See scripts/empire_ai_setup.sh.
 #
-# 3. Use the alpha partition with one GPU. Single-GPU jobs there are routed to
+# 2. Use the alpha partition with one GPU. Single-GPU jobs there are routed to
 #    the RTX 6000 pool, which holds a 7B model at full precision comfortably.
 #    The beta partition needs a minimum of four GPUs per job, which this
 #    workload does not need and should not ask for.
@@ -27,10 +21,9 @@
 # Cancel:   scancel <jobid>
 
 #SBATCH --job-name=ghost-evidence
-#SBATCH --account=CHANGE_ME              # the Account column from the sacct command above
-#SBATCH --partition=alpha
-# QOS is optional here. Add it only if a submission is rejected asking for one:
-# #SBATCH --qos=<your tier>
+#SBATCH --account=cuny
+#SBATCH --partition=alpha                # the old 'cuny' partition no longer exists
+#SBATCH --qos=standard
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
