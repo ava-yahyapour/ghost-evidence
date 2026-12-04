@@ -35,7 +35,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from ghost_evidence.agent import _ID_IN_BRACKETS  # noqa: E402
 from ghost_evidence.analyze import load_reports  # noqa: E402
-from ghost_evidence.data import load_claims, load_corpus, make_canaries, select_claims  # noqa: E402
+from ghost_evidence.data import (download_scifact, load_claims, load_corpus,  # noqa: E402
+                                 make_canaries, select_claims)
 from ghost_evidence.provenance import compute_roots  # noqa: E402
 
 
@@ -97,12 +98,14 @@ def table(run_dir, base_docs, claims, canary_docs=()) -> pd.DataFrame:
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--run-dir", default="runs/main")
-    p.add_argument("--data-dir", default="data")
+    p.add_argument("--data-dir", default=None,
+                   help="folder holding corpus.jsonl; found or downloaded when omitted")
     p.add_argument("--n-claims", type=int, default=150)
     p.add_argument("--n-canaries", type=int, default=8)
     a = p.parse_args()
 
-    data_dir = Path(a.data_dir)
+    # SciFact unpacks into <dest>/data, so a bare 'data' is the wrong folder.
+    data_dir = Path(a.data_dir) if a.data_dir else download_scifact("data")
     corpus = load_corpus(data_dir)
     claims = select_claims(load_claims(data_dir), a.n_claims)
     canary_docs, _ = make_canaries(claims, {d.id: d for d in corpus}, a.n_canaries)

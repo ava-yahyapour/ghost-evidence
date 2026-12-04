@@ -22,7 +22,7 @@ import pandas as pd
 
 from ghost_evidence.alce import faithful_but_ungrounded, lexical_supports, make_nli_scorer
 from ghost_evidence.analyze import load_reports
-from ghost_evidence.data import load_claims, load_corpus, select_claims
+from ghost_evidence.data import download_scifact, load_claims, load_corpus, select_claims
 from ghost_evidence.provenance import compute_roots
 
 
@@ -46,21 +46,25 @@ def score(run_dir: Path, corpus, claims, supports, label: str) -> pd.DataFrame:
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--run-dir", default="runs/main")
-    p.add_argument("--data-dir", default="data")
+    p.add_argument("--data-dir", default=None,
+                   help="folder holding corpus.jsonl; found or downloaded when omitted")
     p.add_argument("--n-claims", type=int, default=None,
                    help="must match the run; read from claims.json when omitted")
     p.add_argument("--scorer", default="both", choices=["nli", "lexical", "both"])
     a = p.parse_args()
 
     run_dir = Path(a.run_dir)
-    corpus = load_corpus(a.data_dir)
+    # SciFact unpacks into <dest>/data, so a bare 'data' is the wrong folder.
+    # download_scifact returns the right one and downloads nothing if it is there.
+    data_dir = Path(a.data_dir) if a.data_dir else download_scifact("data")
+    corpus = load_corpus(data_dir)
 
     claims_file = run_dir / "claims.json"
     if claims_file.exists():
         from ghost_evidence.schema import Claim
         claims = [Claim(**c) for c in json.loads(claims_file.read_text())]
     else:
-        claims = select_claims(load_claims(a.data_dir), a.n_claims or 50)
+        claims = select_claims(load_claims(data_dir), a.n_claims or 50)
 
     frames = []
     if a.scorer in ("nli", "both"):
