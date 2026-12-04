@@ -69,9 +69,20 @@ def table(run_dir, base_docs, claims, canary_docs=()) -> pd.DataFrame:
             as_read = list(dict.fromkeys(strict + ghosts))
 
             def counted(ids):
+                """Roots, laundering ratio and grounding for a set of citations.
+
+                The ratio is undefined when the citations rest on no roots at
+                all, which is not a corner case here. A report whose citations
+                were all rejected gets an empty root set, so a later report that
+                cites only such reports is citing documents that rest on
+                nothing. metrics.py returns None in that situation and this
+                matches it, rather than dividing by zero.
+                """
                 if not ids:
                     return 0, None, False
                 union = set().union(*(roots[i] for i in ids))
+                if not union:
+                    return 0, None, False
                 ratio = sum(len(roots[i]) for i in ids) / len(union)
                 return len(union), ratio, bool(union & gold)
 
@@ -81,6 +92,10 @@ def table(run_dir, base_docs, claims, canary_docs=()) -> pd.DataFrame:
                 "condition": condition, "seed": seed, "generation": r.generation,
                 "claim_id": r.claim_id,
                 "n_cited": len(strict),
+                # Citations to a document that rests on nothing at all. An AI report
+                # whose own citations were all rejected has an empty root set, so
+                # citing it is citing a document with no evidence under it anywhere.
+                "n_rootless": sum(1 for i in strict if not roots[i]),
                 "n_invalid": r.n_invalid_citations,     # exact, from the run
                 "n_phantom_found": len(ghosts),         # recovered from the text
                 # A phantom citation that points at the gold paper is the sharpest
@@ -126,6 +141,7 @@ def main():
             include_groups=False),
         "reports_with_a_phantom": g.apply(lambda x: (x["n_invalid"] > 0).mean(), include_groups=False),
         "phantom_hits_gold": g["phantom_hits_gold"].mean(),
+        "rootless_per_report": g["n_rootless"].mean(),
         "laundering_strict": g["laundering_strict"].mean(),
         "laundering_as_read": g["laundering_as_read"].mean(),
         "grounded_strict": g["grounded_strict"].mean(),
