@@ -103,3 +103,59 @@ def test_sweep_script_runs_end_to_end(tmp_path, scifact_dir):
                    "citations_per_report", "reports_citing_nothing"):
         assert column in lines[0]
     assert len(lines) == 1 + 4          # two lambdas by two floors, every cell filled
+
+
+def test_phantom_citations_are_recovered_from_report_text(scifact_dir, tmp_path):
+    """A citation to a document the agent never saw is dropped, but recoverable.
+
+    agent.py keeps only citations whose id was in the retrieved set and records
+    the rest as a bare count, so the identities are lost. The main run showed
+    120 of 130 apparently silent reports had in fact cited something, roughly
+    one phantom citation per report against 0.01 in the no-feedback control, so
+    those identities matter and score_phantom.py rebuilds them from the text.
+    """
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    from ghost_evidence.agent import make_report
+    from ghost_evidence.schema import HUMAN, Document
+
+    root = Path(__file__).resolve().parents[1]
+    sys.path.insert(0, str(root / "scripts"))
+    from score_phantom import phantom_ids
+
+    class Claim:
+        id = 1
+
+    docs = {"seen": Document(id="seen", text="a", origin=HUMAN),
+            "unseen": Document(id="unseen", text="b", origin=HUMAN)}
+    raw = ('{"verdict":"SUPPORTS","report":"Holds [seen] and [unseen].",'
+           '"citations":["seen","unseen"]}')
+    r = make_report(raw, Claim, 0, "bm25", 0, ["seen"])
+    assert r.cited_ids == ["seen"]           # the pipeline drops the unseen one
+    assert r.n_invalid_citations == 1        # but records that it happened
+    assert phantom_ids(r, docs) == ["unseen"]
+    # An id in the prose that names no document is prose, not a citation.
+    r2 = make_report('{"verdict":"SUPPORTS","report":"See [99999].","citations":[]}',
+                     Claim, 0, "bm25", 0, ["seen"])
+    assert phantom_ids(r2, docs) == []
+
+    # And the script runs, on a real run directory produced here.
+    out = tmp_path / "run"
+    cfg_run = subprocess.run(
+        [sys.executable, str(root / "scripts" / "run_pilot.py"), "--engine", "mock",
+         "--data-dir", str(scifact_dir), "--n-claims", "6", "--n-canaries", "2",
+         "--generations", "2", "--conditions", "bm25", "--out-dir", str(out)],
+        capture_output=True, text=True)
+    assert cfg_run.returncode == 0, cfg_run.stderr[-2000:]
+    scored = subprocess.run(
+        [sys.executable, str(root / "scripts" / "score_phantom.py"), "--run-dir", str(out),
+         "--data-dir", str(scifact_dir), "--n-claims", "6", "--n-canaries", "2"],
+        capture_output=True, text=True)
+    assert scored.returncode == 0, scored.stderr[-2000:]
+    assert (out / "phantom_summary.csv").exists()
+    header = (out / "phantom_summary.csv").read_text().splitlines()[0]
+    for col in ("phantom_per_report", "laundering_strict", "laundering_as_read",
+                "grounded_strict", "grounded_as_read"):
+        assert col in header
