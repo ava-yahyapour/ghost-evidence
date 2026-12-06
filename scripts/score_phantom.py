@@ -110,6 +110,36 @@ def table(run_dir, base_docs, claims, canary_docs=()) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def rootless_supply(run_dir, base_docs, canary_docs=()) -> pd.DataFrame:
+    """How many reports in each condition's own corpus rest on nothing at all.
+
+    A report whose citations were all rejected has an empty root set, so citing
+    it is citing a document with no evidence under it anywhere. The December
+    report claimed the provenance selector prefers such documents. That is
+    wrong: it scores an empty root set as zero novelty and picks them last.
+
+    The remaining explanation is supply rather than preference. A condition with
+    more unread citations produces more reports whose citations are all
+    rejected, and those reports then circulate in its own corpus. This counts
+    them, so the explanation can be checked instead of asserted.
+    """
+    base = {d.id: d for d in list(base_docs) + list(canary_docs)}
+    rows = []
+    for (condition, seed), reports in load_reports(run_dir).items():
+        docs = dict(base)
+        docs.update({r.id: r for r in reports})
+        roots = compute_roots(docs)
+        for r in reports:
+            rows.append({"condition": condition, "seed": seed, "generation": r.generation,
+                         "rootless": not roots[r.id]})
+    if not rows:
+        return pd.DataFrame()
+    d = pd.DataFrame(rows)
+    return (d.groupby(["condition", "generation"])["rootless"]
+             .agg(reports="size", rootless_reports="sum", share="mean")
+             .reset_index())
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--run-dir", default="runs/main")
@@ -148,6 +178,13 @@ def main():
         "grounded_as_read": g["grounded_as_read"].mean(),
     }).reset_index()
     s.to_csv(Path(a.run_dir) / "phantom_summary.csv", index=False)
+
+    supply = rootless_supply(a.run_dir, corpus, canary_docs)
+    if not supply.empty:
+        supply.to_csv(Path(a.run_dir) / "rootless_supply.csv", index=False)
+        print("\nReports that rest on nothing at all, by condition and round")
+        print("(the supply side: are they preferred, or just more numerous?)")
+        print(supply.round(3).to_string(index=False))
 
     recovered = df["n_phantom_found"].sum()
     claimed = df["n_invalid"].sum()
