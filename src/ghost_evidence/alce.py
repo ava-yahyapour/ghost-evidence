@@ -32,8 +32,7 @@ def lexical_supports(claim_text: str, doc_text: str, threshold: float = 0.45) ->
 DEFAULT_NLI_MODEL = "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli"
 
 
-def make_nli_scorer(model_name: str = DEFAULT_NLI_MODEL, batch_size: int = 32,
-                    threshold: float = 0.5):
+def make_nli_scorer(model_name: str = DEFAULT_NLI_MODEL, threshold: float = 0.5):
     """Load an entailment model and return a scorer with the same shape as lexical_supports.
 
     ALCE's own scorer is TRUE, a T5-11B entailment model, which will not fit
@@ -51,8 +50,13 @@ def make_nli_scorer(model_name: str = DEFAULT_NLI_MODEL, batch_size: int = 32,
     except ImportError:
         return None
 
+    # Put it on the GPU when there is one. Scoring the main run is about 23,000
+    # forward passes, one per citation, and on a Colab CPU that is the better part
+    # of an hour with no way to resume after a disconnect. The generator has
+    # already exited by the time this script runs, so the card is free.
+    device = "cuda" if torch.cuda.is_available() else "cpu"
     tok = AutoTokenizer.from_pretrained(model_name)
-    model = AutoModelForSequenceClassification.from_pretrained(model_name)
+    model = AutoModelForSequenceClassification.from_pretrained(model_name).to(device)
     model.eval()
     labels = [model.config.id2label[i].lower() for i in range(model.config.num_labels)]
     entail_idx = next((i for i, l in enumerate(labels) if l.startswith("entail")), 0)
@@ -60,11 +64,12 @@ def make_nli_scorer(model_name: str = DEFAULT_NLI_MODEL, batch_size: int = 32,
     def supports(claim_text: str, doc_text: str) -> bool:
         with torch.no_grad():
             enc = tok(doc_text, claim_text, truncation=True, max_length=512,
-                      return_tensors="pt")
+                      return_tensors="pt").to(device)
             probs = model(**enc).logits.softmax(-1)[0]
         return bool(probs[entail_idx].item() >= threshold)
 
     supports.model_name = model_name
+    supports.device = device
     return supports
 
 

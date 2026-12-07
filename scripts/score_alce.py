@@ -72,7 +72,7 @@ def main():
         if nli is None:
             print("transformers not installed, skipping the NLI scorer")
         else:
-            print(f"scoring with {nli.model_name}")
+            print(f"scoring with {nli.model_name} on {nli.device}")
             frames.append(score(run_dir, corpus, claims, nli, "nli"))
     if a.scorer in ("lexical", "both"):
         frames.append(score(run_dir, corpus, claims, lexical_supports, "lexical"))
