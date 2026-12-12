@@ -75,9 +75,6 @@ saved generations; every model call is cached by prompt, model and seed.
 | `source_filter` | Agent-written documents blocked outright |
 | `no_citations` | Ablation: reports rejoin the corpus with citation markers stripped |
 
-PaperQA2 is wired in `paperqa_agent.py` as a second agent scaffold. That adapter is
-untested against a live install; run `verify_adapter()` before trusting it.
-
 ## Layout
 
 ```
