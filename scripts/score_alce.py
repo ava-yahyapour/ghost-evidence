@@ -1,14 +1,13 @@
-"""Score a finished run with ALCE-style citation checking, and find the contradiction.
+"""Score a finished run with ALCE-style citation checking.
 
-This is the comparison the paper is built on. ALCE asks only whether each cited
-document supports the sentence attached to it. My grounding measure asks what
-that document itself rests on. If ALCE stays high while grounding falls, the
-standard way of checking citations cannot see this problem, which is the whole
-argument.
+ALCE asks only whether each cited document supports the sentence attached to
+it. The grounding measure asks what that document itself rests on. Where ALCE
+stays high while grounding falls, the standard way of checking citations does
+not detect the problem.
 
 Runs both scorers by default: a small entailment model, which is close to what
-ALCE really does, and a word-overlap stand-in that needs no download. Reporting
-both shows the finding does not depend on which scorer you pick.
+ALCE does, and a word-overlap stand-in that needs no download. Reporting both
+shows the finding does not depend on which scorer is used.
 
 Usage:
     python scripts/score_alce.py --run-dir runs/main --scorer both

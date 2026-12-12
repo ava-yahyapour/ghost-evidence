@@ -1,12 +1,11 @@
 """Count the citations an agent made to papers it was never shown, and recount
 grounding and laundering the way a reader of the report would count them.
 
-Why this script exists. agent.py keeps only the citations whose ID was in the
-set of documents the agent was actually handed, and records the rest as a count
-in n_invalid_citations. That is a defensible way to measure what evidence an
-agent really used. It is the wrong way to measure what this project is about,
-which is how well supported a claim looks to somebody reading the report. A
-reader who sees [39984099] believes the agent read that paper.
+agent.py keeps only the citations whose ID was in the set of documents the
+agent was handed, and records the rest as a count in n_invalid_citations. That
+measures what evidence the agent actually used. It does not measure how well
+supported the claim looks to somebody reading the report, because a reader who
+sees [39984099] assumes the agent read that paper.
 
 So every number here is reported twice.
 

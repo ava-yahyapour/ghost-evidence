@@ -52,32 +52,29 @@ class BM25Retriever:
 def select_by_root_coverage(candidates, roots: dict, k: int, lam: float = 1.0,
                             keep_top: int = 1, normalize: bool = True,
                             min_rel: float = 0.0) -> list:
-    """Provenance-aware selection (the project's fix).
+    """Provenance-aware selection.
 
-    Greedily pick k of the candidates, scoring each as normalized relevance plus
-    lam times the novelty of its roots. A document whose roots are all already
-    covered gets no bonus, so copies of the same evidence lose to documents
-    resting on new sources.
+    Greedily picks k candidates. Each candidate scores as its relevance divided
+    by the best relevance in the pool, plus lam times the novelty of its roots.
+    A candidate whose roots are already covered gets no novelty bonus, so a
+    second copy of the same evidence loses to a document resting on a new source.
 
-    keep_top: take this many candidates on relevance alone before the coverage
-        rule applies. Note that this alone does NOT fix the pilot's failure. In
-        the pilot the top match was itself an earlier AI report in 45 of 50
-        claims, because a report written to answer the claim echoes its wording.
-        Protecting the top match therefore protects the report, and the gold
-        abstract still loses the next slot to an off-topic document with fresh
-        roots. A test in tests/test_components.py pins this down.
+    keep_top: how many candidates are taken on relevance alone before the
+        coverage rule applies at all. This on its own does not protect
+        grounding, because the top match is often an earlier AI report: a report
+        written to answer a claim repeats that claim's wording. A test in
+        tests/test_components.py covers this case.
 
-    min_rel: the real fix. Candidates scoring below min_rel times the best score
-        are held back and used only if there are not enough eligible documents
-        to fill k. This stops a weakly matching document winning a slot on
-        novelty alone, which is what drove grounding from 0.86 down to 0.26.
+    min_rel: candidates scoring below min_rel times the best score are held in
+        reserve, and used only if there are too few eligible candidates to fill
+        k. Without this floor, a weakly matching document can win a slot on
+        novelty alone, which lowers grounding sharply.
 
-    normalize: True divides the novelty by the candidate's own root-set size,
-        which is what the pilot used. It stops documents with many roots winning
-        automatically, but it is not the marginal gain of a submodular function,
-        so the (1 - 1/e) greedy guarantee does not apply to it. False uses the
-        raw count of newly covered roots, which restores the guarantee. The main
-        run reports both.
+    normalize: True divides the novelty by the candidate's own root-set size, so
+        documents with many roots do not win automatically. False uses the raw
+        count of newly covered roots instead, which keeps the (1 - 1/e)
+        guarantee that greedy selection has for submodular objectives. The main
+        run reports both settings.
     """
     if not candidates:
         return []
@@ -116,11 +113,12 @@ def select_by_root_coverage(candidates, roots: dict, k: int, lam: float = 1.0,
 
 
 def select_by_mmr(candidates, texts: dict, k: int, lam: float = 0.5) -> list:
-    """Maximal Marginal Relevance, the standard way of adding variety.
+    """Maximal Marginal Relevance (Carbonell and Goldstein, 1998).
 
-    Diversifies by wording rather than by where the evidence came from, so two
-    differently worded restatements of one abstract both survive. This is the
-    baseline that shows textual variety is not evidential variety.
+    Picks candidates that are relevant and also textually unlike the ones
+    already picked, measured by Jaccard overlap of their word sets. It
+    diversifies by wording rather than by where the evidence came from, so two
+    differently worded restatements of one abstract can both survive.
     """
     if not candidates:
         return []
@@ -147,11 +145,10 @@ def drop_near_duplicates(candidates, texts: dict, threshold: float = 0.8,
                          num_perm: int = 128) -> list:
     """Remove candidates that are near word-for-word copies of an earlier one.
 
-    Uses MinHash from datasketch when it is installed, which is what the plan
-    calls for and what scales past this corpus; falls back to exact Jaccard over
-    word sets otherwise, which gives the same answers at this size. The point of
-    the condition either way is that removing copies of the *text* does not
-    remove copies of the *evidence*, which is what the laundering ratio measures.
+    Uses MinHash from datasketch when it is installed, which scales to larger
+    corpora, and falls back to exact Jaccard over word sets otherwise, which
+    gives the same answers at this corpus size. Either way this removes copies
+    of the text, not copies of the evidence.
     """
     try:
         from datasketch import MinHash
@@ -178,16 +175,15 @@ def drop_near_duplicates(candidates, texts: dict, threshold: float = 0.8,
 
 
 class DenseRetriever:
-    """Embedding search, the condition Dai et al. (KDD 2024) predicts will launder more.
+    """Embedding search over the visible corpus.
 
-    They find dense retrievers prefer LLM-written passages over human ones of
-    equal relevance. If that holds here, this condition should show a higher
-    AI-citation share and a higher laundering ratio than BM25 at the same depth,
-    which turns their finding into a prediction this project tests rather than
-    an assumption it inherits.
+    Dai et al. (KDD 2024) find that dense retrievers prefer LLM-written
+    passages over human ones of equal relevance. If that holds here, this
+    condition should show a higher AI-citation share and a higher laundering
+    ratio than BM25 at the same depth.
 
-    Falls back to BM25 with a warning if sentence-transformers is not installed,
-    so a run never dies halfway for want of an optional dependency.
+    Falls back to BM25 if sentence-transformers is not installed, so a run does
+    not fail halfway for want of an optional dependency.
     """
 
     def __init__(self, docs, model_name: str = "sentence-transformers/all-MiniLM-L6-v2",
@@ -220,13 +216,14 @@ class DenseRetriever:
 
 
 def roots_from_text(docs, store) -> dict:
-    """Work out roots by reading report text, not by reading the pipeline's logs.
+    """Work out roots from report text instead of from the loop's own records.
 
     The oracle condition uses `compute_roots`, which reads the citation records
-    the loop saved. A deployed system would not have those, so this reconstructs
-    the citation graph by looking for document ids mentioned in each report's
-    text, then propagates roots over whatever it found. The gap between this and
-    the oracle is how much of the benefit survives imperfect provenance.
+    the loop saved. A deployed system would not have those, so this rebuilds the
+    citation graph by looking for document ids that appear in each report's
+    text, then propagates roots over whatever it found. The difference between
+    this and the oracle shows how much of the benefit survives when provenance
+    has to be recovered rather than looked up.
     """
     import dataclasses
 

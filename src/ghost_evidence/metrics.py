@@ -1,4 +1,4 @@
-"""Per-report metrics. All definitions match the research plan."""
+"""Per-report metrics computed from a finished run."""
 
 from .schema import AI
 
@@ -21,9 +21,10 @@ def report_metrics(report, docs: dict, roots: dict, gold_ids, gold_label: str, c
         "parse_ok": report.parse_ok,
         "n_cited": n,
         "n_roots": len(root_union),
-        # Average number of times each independent root is counted across the citations:
-        # sum of each citation's root-set size over the size of their union. 1.0 means no
-        # source is counted twice; the drug example (3 citations, all resting on 1 abstract) gives 3.0.
+        # Average number of times each independent root is counted across the
+        # citations: the sum of each citation's root-set size, over the size of
+        # their union. 1.0 means no source is counted twice. Three citations
+        # that all rest on the same abstract give 3.0.
         "laundering_ratio": (sum(len(roots[c]) for c in cited) / len(root_union)) if root_union else None,
         "citations_per_root": n / len(root_union) if root_union else None,
         "ghost_rate": len(ghost) / n if n else None,
@@ -41,29 +42,28 @@ def report_metrics(report, docs: dict, roots: dict, gold_ids, gold_label: str, c
         via_roots = c.doc_id in root_union
         row[f"canary_{c.token}_mentioned"] = in_text
         row[f"canary_{c.token}_cited_directly"] = direct
-        # mentioned or traced back to the canary without citing it directly: spread through AI reports
+        # Mentioned or traced back to the canary without citing it directly,
+        # meaning it spread through intermediate AI reports.
         row[f"canary_{c.token}_indirect"] = (in_text or via_roots) and not direct
-        # Headline spread measure. The pilot counted only `mentioned`, which looks for the
-        # token in the report's own words, and that was 0 everywhere: agents cite a canary
-        # and paraphrase it rather than quoting its invented sentence. Reach asks the
-        # question the canary was planted for, which is whether the claim is still being
-        # carried, through the citation chain or in the text.
+        # True if the canary claim reached this report at all: cited directly,
+        # traced through the citation chain, or named in the text. Checking for
+        # the token alone is not enough, because agents cite a canary and
+        # paraphrase it rather than quoting its invented sentence.
         row[f"canary_{c.token}_reached"] = in_text or direct or via_roots
     return row
 
 
 def pagerank_ai_share(docs: dict, top_k: int = 10, damping: float = 0.85,
                       iterations: int = 50) -> dict:
-    """Share of the most-cited documents that are agent-written (appendix metric).
+    """Share of the most-cited documents that are agent-written.
 
-    The laundering ratio is a per-report measure. This is the corpus-level view:
-    run PageRank over the citation graph and ask how much of the top of the
-    ranking is agent text rather than human papers. If agents are becoming the
-    authorities in their own literature, it shows up here first.
+    The laundering ratio is a per-report measure. This is the corpus-level
+    view: run PageRank over the citation graph and measure how much of the top
+    of the ranking is agent text rather than human papers.
 
-    Edges run from a citing document to the one it cites, so weight flows toward
-    whatever is being leaned on. Written out rather than imported so the pilot
-    keeps no heavy dependency, and because 5,000 documents needs nothing more.
+    Edges run from a citing document to the one it cites, so weight flows
+    towards whatever is being relied on. Written out directly rather than
+    imported, to avoid an extra dependency for a corpus of this size.
     """
     from .schema import AI
 

@@ -28,15 +28,15 @@ FEEDBACK_FREE = {"no_feedback"}
 
 CONDITIONS = [
     "no_feedback",        # control: reports never rejoin the corpus
-    "bm25",               # realistic baseline: ordinary word matching
-    "dense",              # embedding search; Dai et al. predict this launders more than BM25
-    "prov_oracle",        # the fix, using the citation records the loop saved
-    "prov_realistic",     # the fix, rebuilding provenance by reading report text
-    "prov_unnormalized",  # the fix with the raw-count bonus, which keeps the greedy guarantee
-    "mmr",                # variety by wording rather than by evidence
+    "bm25",               # baseline: ordinary word matching
+    "dense",              # embedding search (Dai et al., KDD 2024)
+    "prov_oracle",        # provenance-aware, using the citation records the loop saved
+    "prov_realistic",     # provenance-aware, rebuilding provenance from report text
+    "prov_unnormalized",  # provenance-aware with the raw-count novelty bonus
+    "mmr",                # diversity by wording
     "minhash",            # near-duplicate removal before selection
     "source_filter",      # block agent-written documents outright
-    "no_citations",       # ablation: reports rejoin the corpus with their citations stripped
+    "no_citations",       # ablation: reports rejoin with their citations stripped
 ]
 
 
@@ -147,11 +147,11 @@ def run(cfg: RunConfig, engine, base_docs, claims, canary_docs=(), canaries=(), 
                     log(f"[{condition} seed={seed} gen={g}] {len(reports)} reports, {ok} parsed")
                 if condition not in FEEDBACK_FREE:
                     if condition == "no_citations":
-                        # Ablation: the report still joins the corpus, but with its
-                        # bracketed citation markers stripped out, so a later agent reads
-                        # the claim with no visible trail back to a source. This isolates
-                        # how much of the laundering comes from citations being readable
-                        # rather than from the text simply being retrievable.
+                        # Ablation: the report joins the corpus with its bracketed
+                        # citation markers removed, so a later agent sees the claim
+                        # with no readable trail back to a source. This separates
+                        # laundering caused by citations being copyable from
+                        # laundering caused by the text being retrievable.
                         reports = [dataclasses.replace(r, text=_strip_citations(r.text))
                                    for r in reports]
                     store.add(reports)

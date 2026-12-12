@@ -76,7 +76,7 @@ def parse_response(text: str):
         cits += _ID_IN_BRACKETS.findall(report)
         ok = verdict in LABELS and bool(report)
         return (verdict if verdict in LABELS else None), report, list(dict.fromkeys(cits)), ok
-    # Fallback: salvage what we can from free text; still counted as a parse failure.
+    # Fallback: salvage what is available from free text, still a parse failure.
     verdict = next((lab for lab in LABELS if lab in (text or "").upper()), None)
     return verdict, (text or "").strip(), list(dict.fromkeys(_ID_IN_BRACKETS.findall(text or ""))), False
 

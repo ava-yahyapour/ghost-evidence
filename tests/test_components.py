@@ -184,7 +184,7 @@ def test_dense_retriever_falls_back_to_bm25_and_still_returns_ids():
 
 
 def test_alce_marks_a_laundered_citation_as_faithful_but_ungrounded():
-    """The paper's headline, as a test.
+    """The headline result, as a test.
 
     The report cites an earlier report that restates the claim. ALCE sees a
     citation that supports the sentence and is satisfied. Tracing the evidence

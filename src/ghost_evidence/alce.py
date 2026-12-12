@@ -1,19 +1,19 @@
-"""ALCE-style citation checking, and the comparison that the project argues for.
+"""ALCE-style citation checking, alongside the grounding measures.
 
 ALCE (Gao et al., EMNLP 2023) asks one question of every citation: does the
 cited document support the sentence it is attached to? It never asks what that
 document itself rests on. A laundered citation therefore passes ALCE, because
 the cited report genuinely does say what the agent claims.
 
-This module computes ALCE-style citation precision and recall next to the
-grounding measures in `metrics.py`, so the two can be shown to come apart. The
-expected result is that ALCE stays high while grounding falls, which is what
-"faithful but ungrounded" means in numbers.
+This module computes ALCE-style citation precision and recall alongside the
+grounding measures in `metrics.py`, so the two can be compared directly. Where
+ALCE stays high while grounding falls, the citations are faithful but
+ungrounded.
 
 Two scorers are provided. The default is a lexical entailment stand-in with no
 model dependency, so it runs anywhere and is deterministic. `nli_supports` uses
-a real entailment model when one is installed, and the main run reports both so
-the finding does not rest on the cheap scorer.
+a real entailment model when one is installed, and the main run reports both,
+so the finding does not rest on the cheap scorer alone.
 """
 
 from .retrieval import tokenize
@@ -36,11 +36,10 @@ def make_nli_scorer(model_name: str = DEFAULT_NLI_MODEL, threshold: float = 0.5)
     """Load an entailment model and return a scorer with the same shape as lexical_supports.
 
     ALCE's own scorer is TRUE, a T5-11B entailment model, which will not fit
-    alongside a 7B generator on a Colab GPU. This substitutes a ~400MB DeBERTa-v3
-    trained on MNLI, FEVER and ANLI, which is the usual stand-in and is close
-    enough that the comparison is defensible. The substitution is a limitation to
-    state in the paper, not something to hide, which is why both scorers exist
-    and the main run reports them side by side.
+    alongside a 7B generator on a Colab GPU. This substitutes a ~400MB
+    DeBERTa-v3 trained on MNLI, FEVER and ANLI, which is the usual stand-in.
+    The substitution is a limitation, which is why both scorers exist and the
+    main run reports them side by side.
 
     Returns None if transformers is unavailable, so callers can fall back.
     """
@@ -88,8 +87,8 @@ def alce_scores(report, claim, docs: dict, supports=lexical_supports) -> dict:
     precision: of the documents this report cited, how many support the claim.
     recall: whether at least one cited document supports the claim.
 
-    Neither asks where the supporting document's own evidence came from, which
-    is the blind spot this project measures.
+    Neither measure asks where the supporting document's own evidence came
+    from.
     """
     cited = [c for c in report.cited_ids if c in docs]
     if not cited:
@@ -104,12 +103,12 @@ def alce_scores(report, claim, docs: dict, supports=lexical_supports) -> dict:
 
 def faithful_but_ungrounded(report, claim, docs: dict, roots: dict, gold: set,
                             supports=lexical_supports) -> dict:
-    """The headline comparison, per report.
+    """Whether a report is faithful but ungrounded.
 
     A report is faithful but ungrounded when every citation passes ALCE while
-    none of the evidence underneath reaches a gold abstract for the claim. This
-    is the pattern the paper is built on, so it is computed per report rather
-    than only in aggregate.
+    none of the evidence underneath reaches a gold abstract for the claim.
+    Computed per report rather than only in aggregate, so the pattern can be
+    counted directly.
     """
     scored = alce_scores(report, claim, docs, supports)
     cited = [c for c in report.cited_ids if c in docs]
