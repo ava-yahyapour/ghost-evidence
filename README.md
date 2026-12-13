@@ -4,7 +4,9 @@
 
 When a research agent cites another agent's report, the citation looks like independent
 support — even when both trace back to a single abstract, or to nothing at all. This
-repository measures how fast that happens, and tests a retrieval method that stops it.
+repository measures how fast that happens, and compares ten retrieval methods that might
+slow it down. The headline result is that a 1998 diversity baseline (MMR) beats the
+provenance-aware method developed here on both measures.
 
 > One abstract says a drug *may* reduce inflammation. Agent A reports it. Agent B cites the
 > abstract and A. Agent C cites all three. Apparent support has tripled. Independent
@@ -28,32 +30,41 @@ is then traced back through the citation graph to the human abstracts it rests o
 Because SciFact labels which abstracts support or refute each claim, correctness and
 grounding are checked against ground truth rather than an LLM judge.
 
-## The fix: provenance-aware retrieval
+## Provenance-aware retrieval
 
 Standard retrieval returns the five most relevant documents, even when all five rest on the
 same source. Provenance-aware retrieval takes 20 candidates and greedily selects five that
 maximize relevance **plus the share of each candidate's roots not yet covered**. Documents
 that merely restate evidence you already have earn no bonus.
 
-This is a maximum-coverage selection over evidence provenance — related in spirit to
-Maximal Marginal Relevance, but diversifying by *where evidence came from* rather than by
+This is a maximum-coverage selection over evidence provenance, related in spirit to
+Maximal Marginal Relevance but diversifying by *where evidence came from* rather than by
 surface text.
+
+**It does not work as well as MMR.** At round 5 it reaches a laundering ratio of 3.19
+against MMR's 1.59, and grounding of 0.63 against MMR's 0.81. MMR rewards different
+wording, and because AI reports converge on similar phrasing that incidentally pulls human
+abstracts back into the retrieved set (47% AI-retrieved against 96% for this method). The
+one measure where provenance tracking clearly wins is retraction: after a source is
+removed it retains 41% of that source's reach, against 57% for BM25.
 
 ## Quickstart
 
 ```bash
 pip install -e ".[dev]"
-python -m pytest                      # 24 tests, no GPU required
+python -m pytest                      # 38 tests, no GPU required
 python scripts/run_pilot.py --engine mock --n-claims 20 --out-dir runs/smoke
 python scripts/run_pilot.py --engine vllm --model Qwen/Qwen2.5-7B-Instruct   # real run
 
 python scripts/sweep_lambda.py --engine vllm   # choose lambda and the relevance floor
-python scripts/run_main.py --all --lam 0.25 --min-rel 0.5   # main run, resumable
+python scripts/run_main.py --all --n-claims 150 --n-canaries 8 \
+       --lam 0.1 --min-rel 0.25                             # main run, resumable
 python scripts/score_alce.py --run-dir runs/main            # the headline comparison
+python scripts/score_phantom.py --run-dir runs/main         # unread citations
 python scripts/run_retraction.py --engine vllm --retract-at 3   # RQ4
 ```
 
-On Colab, open `notebooks/pilot_colab.ipynb`. On a free T4, use
+On Colab, open `notebooks/run_experiments.ipynb`. On a free T4, use
 `--engine hf --model Qwen/Qwen2.5-3B-Instruct`.
 
 Each run writes `summary.csv` (means with 95% confidence intervals), `pilot_figure.png`,
@@ -89,8 +100,15 @@ src/ghost_evidence/
   llm.py          vLLM / transformers / mock engines behind one interface, with caching
   loop.py         The generation loop, resumable
   analyze.py      Metrics tables, cluster bootstrap CIs, figures, go/no-go checks
-scripts/run_pilot.py
-notebooks/pilot_colab.ipynb
+  alce.py         ALCE-style citation precision and recall, faithful-but-ungrounded
+scripts/
+  run_pilot.py      Small early run, 50 claims and 3 rounds
+  run_main.py       The main run, one condition per invocation, resumable
+  run_retraction.py Plant a canary, remove it mid-run, measure what survives
+  sweep_lambda.py   Grid over lambda and the relevance floor
+  score_alce.py     ALCE scoring over a finished run (needs a GPU)
+  score_phantom.py  Unread citations, and strict vs as-read accounting
+notebooks/run_experiments.ipynb
 tests/
 ```
 
@@ -109,6 +127,11 @@ tests/
 
 ## Status
 
-Research code under active development, from a graduate data mining project at the CUNY
-Graduate Center. Metrics and the pilot protocol are implemented and tested; main
-experiments are in progress.
+From a graduate data mining project at the CUNY Graduate Center (CSC 84040). The main
+experiments are complete: 10 conditions x 150 claims x 3 seeds x 6 rounds = 27,000 agent
+reports on Qwen2.5-7B, replicated on a second model family with Phi-3.5-mini. 38 tests
+pass without a GPU.
+
+Generative AI (Claude, Anthropic) was used as a coding and writing assistant on this
+project. The research questions, metrics, experimental design and all decisions about what
+to run are my own, and every number comes from my own runs.
