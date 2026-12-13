@@ -27,7 +27,10 @@ Usage:
 
 import argparse
 import csv
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from ghost_evidence.analyze import per_report_table, summarize
 from ghost_evidence.data import (download_scifact, load_claims, load_corpus,

@@ -24,8 +24,11 @@ pilot's, which are known to be wrong.
 
 import argparse
 import json
+import sys
 import time
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from ghost_evidence.analyze import go_no_go, per_report_table, plot_pilot, summarize
 from ghost_evidence.data import download_scifact, load_claims, load_corpus, make_canaries, select_claims
@@ -53,7 +56,7 @@ def main():
     p.add_argument("--all", action="store_true", help="work through every condition not yet done")
     p.add_argument("--conditions", nargs="+", default=CONDITIONS)
     p.add_argument("--n-claims", type=int, default=150)
-    p.add_argument("--n-canaries", type=int, default=12)
+    p.add_argument("--n-canaries", type=int, default=8)
     p.add_argument("--generations", type=int, default=6)
     p.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
     p.add_argument("--k", type=int, default=5)

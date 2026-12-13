@@ -22,9 +22,12 @@ Usage:
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from ghost_evidence.analyze import per_report_table
 from ghost_evidence.data import download_scifact, load_claims, load_corpus, make_canaries, select_claims

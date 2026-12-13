@@ -15,9 +15,12 @@ Usage:
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from ghost_evidence.alce import faithful_but_ungrounded, lexical_supports, make_nli_scorer
 from ghost_evidence.analyze import load_reports
