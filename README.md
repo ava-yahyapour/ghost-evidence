@@ -58,14 +58,20 @@ python scripts/run_pilot.py --engine vllm --model Qwen/Qwen2.5-7B-Instruct   # r
 
 python scripts/sweep_lambda.py --engine vllm   # choose lambda and the relevance floor
 python scripts/run_main.py --all --n-claims 150 --n-canaries 8 \
-       --lam 0.1 --min-rel 0.25                             # main run, resumable
+       --lam 0.1 --min-rel 0.25 \
+       --engine vllm --model Qwen/Qwen2.5-7B-Instruct       # main run, resumable
 python scripts/score_alce.py --run-dir runs/main            # the headline comparison
 python scripts/score_phantom.py --run-dir runs/main         # unread citations
 python scripts/run_retraction.py --engine vllm --retract-at 3   # RQ4
 ```
 
-On Colab, open `notebooks/run_experiments.ipynb`. On a free T4, use
-`--engine hf --model Qwen/Qwen2.5-3B-Instruct`.
+On Colab, open `notebooks/run_experiments.ipynb`.
+
+- **A100, which is what every reported run used.** `pip install vllm==0.33.0`, then pass
+  `--engine vllm --model Qwen/Qwen2.5-7B-Instruct`. A 40 GB A100 is enough and an 80 GB one
+  is faster. One condition across 3 seeds and 6 rounds takes about 3 to 4 minutes.
+  The second model family used `--model microsoft/Phi-3.5-mini-instruct --out-dir runs/model2`.
+- **Free T4.** `--engine hf --model Qwen/Qwen2.5-3B-Instruct`. Smaller model, no vLLM, slower.
 
 Each run writes `summary.csv` (means with 95% confidence intervals), `pilot_figure.png`,
 `go_no_go.txt`, and one JSONL file per condition, seed and generation. Runs resume from
