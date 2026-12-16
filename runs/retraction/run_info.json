@@ -1,0 +1,6 @@
+{
+ "engine": "vllm",
+ "model": "Qwen/Qwen2.5-7B-Instruct",
+ "retract_at": 3,
+ "n_canaries": 8
+}

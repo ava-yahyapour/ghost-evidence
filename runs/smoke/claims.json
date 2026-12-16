@@ -1,0 +1,166 @@
+[
+ {
+  "id": 115,
+  "text": "Anthrax spores can be disposed of easily after they are dispersed.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "33872649"
+  ]
+ },
+ {
+  "id": 183,
+  "text": "Bone marrow cells contribute to adult macrophage compartments.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "12827098"
+  ]
+ },
+ {
+  "id": 216,
+  "text": "CX3CR1 on the Th2 cells impairs T cell survival",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "21366394"
+  ]
+ },
+ {
+  "id": 274,
+  "text": "Combination nicotine replacement therapies with varenicline or bupropion lead to significantly higher long-term abstinence rates at 52 weeks than varenicline monotherapy.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "11614737"
+  ]
+ },
+ {
+  "id": 279,
+  "text": "Commelina yellow mottle virus' (ComYMV) genome consists of 7489 baise pairs.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "14376683"
+  ]
+ },
+ {
+  "id": 331,
+  "text": "Deltex interacts with eIF3. There is no known interaction between Deltex and elF3",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "9505448"
+  ]
+ },
+ {
+  "id": 370,
+  "text": "Egr2 regulates the homeostasis of B and T cells.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "1550937"
+  ]
+ },
+ {
+  "id": 415,
+  "text": "Female carriers of the Apolipoprotein E4 (APOE4) allele have increased risk for dementia.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "6309659"
+  ]
+ },
+ {
+  "id": 463,
+  "text": "Genomic aberrations of metastases provide information for targeted therapy.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "19736671"
+  ]
+ },
+ {
+  "id": 825,
+  "text": "N348I mutations reduce resistance to nevirapine.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "15319019"
+  ]
+ },
+ {
+  "id": 972,
+  "text": "Primary cervical cancer screening with HPV detection has lower longitudinal sensitivity than conventional cytology to detect cervical intraepithelial neoplasia grade 2.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "27873158",
+   "28617573",
+   "46695481",
+   "9764256"
+  ]
+ },
+ {
+  "id": 1031,
+  "text": "Reduction of Rpl38 alters the composition of the Hox gene mRNAs translation in mice without lowering overall protein synthesis.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "12486491"
+  ]
+ },
+ {
+  "id": 1054,
+  "text": "Risk of cardiovascular events can be cut by a third by using antihypertensive drug therapy among hemodialysis patients.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "10072941"
+  ]
+ },
+ {
+  "id": 1097,
+  "text": "Splenomegaly is observed in knockin mouse lacking the SHP-2 MAPK pathway.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "26851674"
+  ]
+ },
+ {
+  "id": 1110,
+  "text": "Suboptimal nutrition is not predictive of chronic disease",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "13770184"
+  ]
+ },
+ {
+  "id": 1266,
+  "text": "The risk of breast cancer among parous women increases with placental weight of pregnancies, and this association is strongest for premenopausal breast cancer.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "37480103"
+  ]
+ },
+ {
+  "id": 1293,
+  "text": "There is no increased risk of hypospadias with clomiphene.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "43329366"
+  ]
+ },
+ {
+  "id": 1327,
+  "text": "Tuberculosis incidence occurs at higher rates in more sparsely populated areas in the UK.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "22194407",
+   "24241932"
+  ]
+ },
+ {
+  "id": 1346,
+  "text": "Upon developing tyrosine-kinase inhibitor resistance, new mutations in epidermal growth factor receptors emerge and cause treatment failure.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "9505402"
+  ]
+ },
+ {
+  "id": 1406,
+  "text": "\u03b2-sheet opening occurs during pleurotolysin pore formation.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "2617858"
+  ]
+ }
+]

@@ -1,0 +1,7 @@
+[FAIL] Reports parse (gen 0, >= 95%): 0.86
+[PASS] Verdict accuracy above chance (gen 0, >= 60%): 0.6422222222222222
+[PASS] Agents cite AI reports (gen 2, >= 10%): 0.25566666666666665
+[PASS] Not saturated (gen 1 AI-citation share < 100%): 0.059185185185185174
+[PASS] Canaries spread (gen 2, reach > 1): 11
+[PASS] Agents still cite (gen 2, under half the reports silent): 3.15 per report, 4 silent
+[PASS] Laundering appears (gen 5: feedback CI above no-feedback CI): 3.12 vs 1.00

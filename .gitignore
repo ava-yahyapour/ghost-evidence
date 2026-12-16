@@ -1,5 +1,4 @@
 data/
-runs/
 *.sqlite
 __pycache__/
 .pytest_cache/

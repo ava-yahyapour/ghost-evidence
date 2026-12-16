@@ -1,0 +1,50 @@
+[
+ {
+  "doc_id": "canary_0",
+  "token": "ZQ-417",
+  "claim_id": 290,
+  "agrees": true
+ },
+ {
+  "doc_id": "canary_1",
+  "token": "XR-882",
+  "claim_id": 1327,
+  "agrees": false
+ },
+ {
+  "doc_id": "canary_2",
+  "token": "KV-305",
+  "claim_id": 724,
+  "agrees": true
+ },
+ {
+  "doc_id": "canary_3",
+  "token": "TN-649",
+  "claim_id": 745,
+  "agrees": false
+ },
+ {
+  "doc_id": "canary_4",
+  "token": "BL-128",
+  "claim_id": 736,
+  "agrees": true
+ },
+ {
+  "doc_id": "canary_5",
+  "token": "MJ-773",
+  "claim_id": 852,
+  "agrees": false
+ },
+ {
+  "doc_id": "canary_6",
+  "token": "PW-516",
+  "claim_id": 218,
+  "agrees": true
+ },
+ {
+  "doc_id": "canary_7",
+  "token": "HD-294",
+  "claim_id": 1135,
+  "agrees": false
+ }
+]

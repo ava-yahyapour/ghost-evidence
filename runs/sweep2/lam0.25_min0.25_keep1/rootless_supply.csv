@@ -1,0 +1,4 @@
+condition,generation,reports,rootless_reports,share
+prov_oracle,0,50,0,0.0
+prov_oracle,1,50,6,0.12
+prov_oracle,2,50,10,0.2

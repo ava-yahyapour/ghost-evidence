@@ -1,0 +1,7 @@
+{
+ "engine": "mock",
+ "model": "mock",
+ "n_claims": 20,
+ "n_canaries": 2,
+ "started_utc": "2026-12-04T00:28:09+00:00"
+}

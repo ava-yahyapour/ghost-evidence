@@ -1,0 +1,4 @@
+condition,generation,n_reports,cites_per_report,phantom_per_report,phantom_share,reports_with_a_phantom,phantom_hits_gold,rootless_per_report,laundering_strict,laundering_as_read,grounded_strict,grounded_as_read
+prov_oracle,0,50,1.76,0.02,0.011235955056179775,0.02,0.0,0.0,1.0,1.0,0.86,0.86
+prov_oracle,1,50,1.2,0.54,0.3103448275862069,0.38,0.26,0.0,1.0,1.0408163265306123,0.6,0.82
+prov_oracle,2,50,1.32,0.66,0.3333333333333333,0.48,0.26,0.02,1.076068376068376,1.1042759961127309,0.62,0.82

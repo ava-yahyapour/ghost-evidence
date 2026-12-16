@@ -1,0 +1,1220 @@
+[
+ {
+  "id": 2,
+  "text": "1 in 5 million in UK have abnormal PrP positivity.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "13734012"
+  ]
+ },
+ {
+  "id": 39,
+  "text": "A diminished ovarian reserve does not solely indicate infertility in an a priori non-infertile population.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "13497630"
+  ]
+ },
+ {
+  "id": 53,
+  "text": "ALDH1 expression is associated with poorer prognosis in breast cancer.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "45638119"
+  ]
+ },
+ {
+  "id": 58,
+  "text": "APOE4 expression in iPSC-derived neurons results in decreased tau phosphorylation.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "4709641"
+  ]
+ },
+ {
+  "id": 60,
+  "text": "ART has no effect on the infectiveness of HIV-positive people.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "13899137"
+  ]
+ },
+ {
+  "id": 69,
+  "text": "Activation of PPM1D enhances p53 function.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "4414547",
+   "5956380"
+  ]
+ },
+ {
+  "id": 112,
+  "text": "Angiotensin converting enzyme inhibitors are associated with decreased risk for functional renal insufficiency.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "6157837"
+  ]
+ },
+ {
+  "id": 115,
+  "text": "Anthrax spores can be disposed of easily after they are dispersed.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "33872649"
+  ]
+ },
+ {
+  "id": 116,
+  "text": "Anthrax spores remain deadly until affected areas are decontaminated.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "33872649"
+  ]
+ },
+ {
+  "id": 137,
+  "text": "Asymptomatic visual impairment screening in elderly populations does not lead to improved vision.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "26016929"
+  ]
+ },
+ {
+  "id": 168,
+  "text": "Bariatric surgery reduces colorectal cancer.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "5824985"
+  ]
+ },
+ {
+  "id": 179,
+  "text": "Birth-weight is positively associated with breast cancer.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "16322674",
+   "17450673",
+   "23557241",
+   "27123743"
+  ]
+ },
+ {
+  "id": 183,
+  "text": "Bone marrow cells contribute to adult macrophage compartments.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "12827098"
+  ]
+ },
+ {
+  "id": 196,
+  "text": "C2 works synergistically with A-769662 to activate dephosphorylated AMPK.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "19313533"
+  ]
+ },
+ {
+  "id": 200,
+  "text": "CD28 initiates tonic signaling in conventional T cells, which causes an exhaustion phenotype and limited efficiency.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "18231807"
+  ]
+ },
+ {
+  "id": 203,
+  "text": "CD44v6 is not associated with constitutive and reprogrammed cancer stem cells driving cancer metastasis.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "9558539"
+  ]
+ },
+ {
+  "id": 210,
+  "text": "COPI coatmer is involved in lipid homeostasis.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "13794374"
+  ]
+ },
+ {
+  "id": 212,
+  "text": "CR is associated with higher methylation age.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "22038539"
+  ]
+ },
+ {
+  "id": 218,
+  "text": "CX3CR1 on the Th2 cells promotes airway inflammation.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "21366394"
+  ]
+ },
+ {
+  "id": 227,
+  "text": "Cancers that initially benefit from epidermal growth factor receptor targeted therapies later become refractory through several mechanisms.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "26973393"
+  ]
+ },
+ {
+  "id": 233,
+  "text": "Cell autonomous sex determination in somatic cells does not occur in Galliformes.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "4388470"
+  ]
+ },
+ {
+  "id": 245,
+  "text": "Charcoal is an effective treatment for acute paraquat poisoning.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "3430789"
+  ]
+ },
+ {
+  "id": 263,
+  "text": "Citrullinated proteins externalized in neutrophil extracellular traps act indirectly to disrupt the inflammatory cycle.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "11328820",
+   "30041340"
+  ]
+ },
+ {
+  "id": 265,
+  "text": "Clathrin stabilizes the spindle fiber apparatus during mitosis.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "2033917"
+  ]
+ },
+ {
+  "id": 267,
+  "text": "Cognitive behavioral therapy is an ineffective treatment for insomnia",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "5912283"
+  ]
+ },
+ {
+  "id": 279,
+  "text": "Commelina yellow mottle virus' (ComYMV) genome consists of 7489 baise pairs.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "14376683"
+  ]
+ },
+ {
+  "id": 283,
+  "text": "Consumption of whole fruits increases the risk of type 2 diabetes.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "1974176"
+  ]
+ },
+ {
+  "id": 290,
+  "text": "Cost effectiveness evaluations based on cRCT data accurately reflect prices for patients in actual clinical practice.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "15048300"
+  ]
+ },
+ {
+  "id": 308,
+  "text": "DUSP4 downregulation deactivates the Ras-ERK pathway",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "7821634"
+  ]
+ },
+ {
+  "id": 309,
+  "text": "DUSP4 increases apoptosis.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "7821634"
+  ]
+ },
+ {
+  "id": 331,
+  "text": "Deltex interacts with eIF3. There is no known interaction between Deltex and elF3",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "9505448"
+  ]
+ },
+ {
+  "id": 339,
+  "text": "Dexamethasone increases risk of postoperative bleeding.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "23349986"
+  ]
+ },
+ {
+  "id": 341,
+  "text": "Diabetes remission occurs more in people treated with conventional therapy than in people treated with laparoscopic adjustable gastric banding surgery.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "7098463"
+  ]
+ },
+ {
+  "id": 366,
+  "text": "ERAP1 SNPs are epistatic to HLA alleles for ankylosing spondylitis.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "13956305"
+  ]
+ },
+ {
+  "id": 368,
+  "text": "Early patent ductus ateriosus (PDA) screening increases in-hospital mortality.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "27099731"
+  ]
+ },
+ {
+  "id": 370,
+  "text": "Egr2 regulates the homeostasis of B and T cells.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "1550937"
+  ]
+ },
+ {
+  "id": 371,
+  "text": "Egr3 regulates the homeostasis of B and T cells.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "1550937"
+  ]
+ },
+ {
+  "id": 400,
+  "text": "Exposure to fine particulate air pollution is unrelated to anxiety prevalence.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "791050"
+  ]
+ },
+ {
+  "id": 414,
+  "text": "Female carriers of the Apolipoprotein E4 (APOE4) allele have increased risk for Alzheimer's disease.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "6309659"
+  ]
+ },
+ {
+  "id": 415,
+  "text": "Female carriers of the Apolipoprotein E4 (APOE4) allele have increased risk for dementia.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "6309659"
+  ]
+ },
+ {
+  "id": 420,
+  "text": "Fibroblast growth factor 21 protects against atherosclerosis by modulating adiponectin and SREBP2 levels.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "9315213"
+  ]
+ },
+ {
+  "id": 443,
+  "text": "GATA-3 is important for hematopoietic stem cell (HSC) function.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "10165258"
+  ]
+ },
+ {
+  "id": 447,
+  "text": "Gastric infection with Helicobacter pylori decreases risk of gastric cancer in humans.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "2052720"
+  ]
+ },
+ {
+  "id": 463,
+  "text": "Genomic aberrations of metastases provide information for targeted therapy.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "19736671"
+  ]
+ },
+ {
+  "id": 466,
+  "text": "Genomic sequences involved in alternative splicing responsible for Hutchinson-Gilford progeria syndrome (HGPS) are abundant in the ''progerinonly'' allele of Lmna knock-in models.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "22544171"
+  ]
+ },
+ {
+  "id": 470,
+  "text": "Glioblastoma multiforme (GBM) is characterized by extensive invasion, rapid growth, necrosis, and angiogenesis.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "12685434"
+  ]
+ },
+ {
+  "id": 515,
+  "text": "High levels of CRP lead to a higher risk of exacerbations in chronic obstructive pulmonary disease (COPD).",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "29564505"
+  ]
+ },
+ {
+  "id": 541,
+  "text": "Hypothalamic glutamate neurotransmission is unrelated to energy balance.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "11886686",
+   "45154987"
+  ]
+ },
+ {
+  "id": 553,
+  "text": "IgA plasma cells that are specific for transglutaminase 2 are scarce in the duodenal mucosa of celiac disease patients when the disease is active.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "1471041"
+  ]
+ },
+ {
+  "id": 565,
+  "text": "In S. cerevisiae, the absence of RNA surveillance pathways causes sensitivity to high iron conditions.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "16120395"
+  ]
+ },
+ {
+  "id": 566,
+  "text": "In S. cerevisiae, the absence of RNA surveillance pathways reduces sensitivity to high iron conditions.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "16120395"
+  ]
+ },
+ {
+  "id": 578,
+  "text": "In mouse models, the loss of CSF1R facilitates MOZ-TIF2-induced leuekmogenesis.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "8764879"
+  ]
+ },
+ {
+  "id": 580,
+  "text": "In pediatric tissue, most T cells are naive T cell emigrants from the thymus.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "23460562"
+  ]
+ },
+ {
+  "id": 590,
+  "text": "In young and middle-aged adults, current or remote uses of ADHD medications increase the risk of serious cardiovascular events.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "10984005"
+  ]
+ },
+ {
+  "id": 593,
+  "text": "Incidence of heart failure decreased by 10% in women since 1979.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "19675911"
+  ]
+ },
+ {
+  "id": 598,
+  "text": "Incidence rates of cervical cancer have increased due to nationwide screening programs based primarily on cytology to detect uterine cervical cancer.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "25742130"
+  ]
+ },
+ {
+  "id": 612,
+  "text": "Increased microtubule acetylation exacerbates LRRK2 Roc-COR domain mutation induced locomotor deficits.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "9638032"
+  ]
+ },
+ {
+  "id": 633,
+  "text": "Inhibiting focal adhesion formation increases the rate at which cells convert mechanical strain into inflammation and fibrosis.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "5172048"
+  ]
+ },
+ {
+  "id": 647,
+  "text": "Integrated care is ineffective at tackling multiple comorbidities.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "15041758"
+  ]
+ },
+ {
+  "id": 669,
+  "text": "Klf4 is not required for proper myeloid cell differentiation.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "25148216"
+  ]
+ },
+ {
+  "id": 683,
+  "text": "Lack of FGF21 in mice slows the rate of atherosclerotic plaque formation.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "9315213"
+  ]
+ },
+ {
+  "id": 709,
+  "text": "Long chain polyunsaturated fatty acids supplementation is associated with lower rates of atopic eczema at 1 year.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "22442133"
+  ]
+ },
+ {
+  "id": 717,
+  "text": "Low nucleosome occupancy correlates with high methylation levels across species.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "17587795"
+  ]
+ },
+ {
+  "id": 724,
+  "text": "Ly49Q directs the organization of neutrophil polarization by regulating membrane raft functions.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "5531479"
+  ]
+ },
+ {
+  "id": 729,
+  "text": "Lymphadenopathy is observed in knockin mouse lacking the SHP-2 MAPK pathway.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "26851674"
+  ]
+ },
+ {
+  "id": 736,
+  "text": "MFGE8 regulates fat absorption by binding to av-Beta3 and av-Beta5 integrins.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "5389095"
+  ]
+ },
+ {
+  "id": 738,
+  "text": "MICAL redox enzymes regulate actin dynamics.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "16562534",
+   "33912020",
+   "6609935"
+  ]
+ },
+ {
+  "id": 740,
+  "text": "MUC1-C activates the NF-\u03baB p65 signaling pathway by interacting with I\u03baB kinase \u00df.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "23078022"
+  ]
+ },
+ {
+  "id": 743,
+  "text": "Macrolides protect against myocardial infarction.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "32159283"
+  ]
+ },
+ {
+  "id": 745,
+  "text": "MafA phosphorylation decreases its ubiquitination.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "11291348"
+  ]
+ },
+ {
+  "id": 772,
+  "text": "Mice are incapable of producing neutralizing antibodies in reponse to the Chikungunya virus (CHIKV) produced in mosquitos.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "24922825"
+  ]
+ },
+ {
+  "id": 781,
+  "text": "Mice that lack Interferon-\u03b3 or its receptor exhibit high resistance to experimental autoimmune myocarditis.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "24338780"
+  ]
+ },
+ {
+  "id": 792,
+  "text": "Misunderstandings between doctors and patients can lead to non-adherence.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "3610080"
+  ]
+ },
+ {
+  "id": 802,
+  "text": "Monoclonal antibody targeting of N-cadherin encourages metastasis.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "22180793"
+  ]
+ },
+ {
+  "id": 852,
+  "text": "Non-invasive ventilation use should be decreased if there is inadequate response to conventional treatment.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "13843341"
+  ]
+ },
+ {
+  "id": 855,
+  "text": "Noninvasive positive pressure ventilation is not predictive of acute respiratory failure after solid organ transplantation.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "8190282"
+  ]
+ },
+ {
+  "id": 858,
+  "text": "Normal expression of RUNX1 causes tumorsupressing effects.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "1982286"
+  ]
+ },
+ {
+  "id": 859,
+  "text": "Normal expression of RUNX1 has tumor-promoting effects.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "1982286"
+  ]
+ },
+ {
+  "id": 861,
+  "text": "Normal granulomas form in the presence of TNF in Zebrafish.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "16066726"
+  ]
+ },
+ {
+  "id": 863,
+  "text": "Notch signaling occurs between tumor cells and stromal cells.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "16361581",
+   "20568364"
+  ]
+ },
+ {
+  "id": 879,
+  "text": "Occupancy of ribosomes by IncRNAs do not make functional peptides.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "8426046"
+  ]
+ },
+ {
+  "id": 881,
+  "text": "Omnivores produce less trimethylamine N-oxide from dietary I-carnitine than vegans.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "14803797"
+  ]
+ },
+ {
+  "id": 882,
+  "text": "Omnivores produce less trimethylamine N-oxide from dietary I-carnitine than vegetarians.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "14803797"
+  ]
+ },
+ {
+  "id": 901,
+  "text": "PCSK9 inhibitors decrease plasma Lp(a) levels.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "6540064"
+  ]
+ },
+ {
+  "id": 903,
+  "text": "PD-1 triggering on monocytes reduces IL-10 production by monocytes.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "10648422"
+  ]
+ },
+ {
+  "id": 904,
+  "text": "PDPN promotes efficient motility along stromal surfaces by activating the C-type lectin receptor to rearrange the actin cytoskeleton in dendritic cells.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "7370282"
+  ]
+ },
+ {
+  "id": 921,
+  "text": "Participating in six months of physical activity improves cognitive functioning.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "1642727"
+  ]
+ },
+ {
+  "id": 922,
+  "text": "Patients in stable partnerships have a faster progression from HIV to AIDS.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "17077004"
+  ]
+ },
+ {
+  "id": 925,
+  "text": "Patients in stable partnerships progress from HIV to death at the same rate as patients not in partnerships.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "17077004"
+  ]
+ },
+ {
+  "id": 930,
+  "text": "Patients with panic anxiety show decreased CSF levels of hypocretin.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "16056514"
+  ]
+ },
+ {
+  "id": 952,
+  "text": "Pioglitazone use is not associated with an increased risk of prostate cancer.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "3355397"
+  ]
+ },
+ {
+  "id": 963,
+  "text": "Pre-mRNAs associated with spliceosomal components are less stable than unassociated splicing substrates.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "4162857"
+  ]
+ },
+ {
+  "id": 964,
+  "text": "Pre-mRNAs associated with spliceosomal components are more stable than unassociated splicing substrates.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "4162857"
+  ]
+ },
+ {
+  "id": 980,
+  "text": "Propriospinal interneurons that play a role in the plastic reorganization of spinal circuits are integral for recovery from spinal cord injury.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "20128547"
+  ]
+ },
+ {
+  "id": 982,
+  "text": "Proteins synthesized at the growth cone are ubiquitinated at a higher rate than proteins from the cell body.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "2988714"
+  ]
+ },
+ {
+  "id": 993,
+  "text": "Pyridostatin destabilizes the G - quadruplex in the telomeric region.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "16472469"
+  ]
+ },
+ {
+  "id": 994,
+  "text": "Pyridostatin encourages proliferation of homologous recombination - defective cells.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "16472469"
+  ]
+ },
+ {
+  "id": 998,
+  "text": "Pyridostatin prevents double-strand breaks accumulation.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "16472469"
+  ]
+ },
+ {
+  "id": 1012,
+  "text": "Radioiodine treatment of non-toxic multinodular goitre reduces thyroid volume.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "9745001"
+  ]
+ },
+ {
+  "id": 1018,
+  "text": "Rapid phosphotransfer rates are correlated with histidine kinase regulator specificity.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "11603066"
+  ]
+ },
+ {
+  "id": 1020,
+  "text": "Rapid up-regulation and higher basal expression of interferon-induced genes increase survival of granule cell neurons that are infected by West Nile virus.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "9433958"
+  ]
+ },
+ {
+  "id": 1031,
+  "text": "Reduction of Rpl38 alters the composition of the Hox gene mRNAs translation in mice without lowering overall protein synthesis.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "12486491"
+  ]
+ },
+ {
+  "id": 1036,
+  "text": "Removal of H3K9me3 improves reprogramming efficiency in human somatic cell nuclear transfer experiments.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "4547102"
+  ]
+ },
+ {
+  "id": 1054,
+  "text": "Risk of cardiovascular events can be cut by a third by using antihypertensive drug therapy among hemodialysis patients.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "10072941"
+  ]
+ },
+ {
+  "id": 1056,
+  "text": "Rotator cuff exercises are more effective than general exercise therapy in reducing pain and improving function of the shoulder.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "4200695"
+  ]
+ },
+ {
+  "id": 1065,
+  "text": "Satellite cell dysfunction is a key factor in sarcopenia development.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "20418809"
+  ]
+ },
+ {
+  "id": 1072,
+  "text": "Sepsis related mortality has remained stable between 2009-2014.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "4824840"
+  ]
+ },
+ {
+  "id": 1073,
+  "text": "Sepsis related mortality has risen from 2009 to 2014.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "4824840"
+  ]
+ },
+ {
+  "id": 1081,
+  "text": "Side effects associated with antidepressants do not represent a mortality risk to postmenopausal women.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "5691302"
+  ]
+ },
+ {
+  "id": 1090,
+  "text": "Smc5/6 engagment halts the activation of SUMO E3 ligase Mms21 by ATP-dependent remolding.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "17628888"
+  ]
+ },
+ {
+  "id": 1097,
+  "text": "Splenomegaly is observed in knockin mouse lacking the SHP-2 MAPK pathway.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "26851674"
+  ]
+ },
+ {
+  "id": 1101,
+  "text": "Stiff substrates encourage mesodermal differentiation by degrading beta-catenin in an integrin-dependent manner.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "3874000"
+  ]
+ },
+ {
+  "id": 1105,
+  "text": "Students who perform poorly in the early years of medical school are at increased risk for professional misconduct later in their careers.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "6710713"
+  ]
+ },
+ {
+  "id": 1110,
+  "text": "Suboptimal nutrition is not predictive of chronic disease",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "13770184"
+  ]
+ },
+ {
+  "id": 1120,
+  "text": "Sympathetic nerve activity is reduced throughout normal pregnancy.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "13907928",
+   "18997216",
+   "5323845"
+  ]
+ },
+ {
+  "id": 1135,
+  "text": "TNFAIP3 is a glioblastoma tumor suppressor.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "33370"
+  ]
+ },
+ {
+  "id": 1150,
+  "text": "Tetraspanin-3 is a causative factor in the development of acute myelogenous leukemia",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "11369420"
+  ]
+ },
+ {
+  "id": 1157,
+  "text": "The DESMOND program demonstrates no significant impact on biochemical outcomes.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "12584053"
+  ]
+ },
+ {
+  "id": 1171,
+  "text": "The NF-\u03baB essential modulator gene prevents intestinal inflammation by inhibiting receptor-interacting protein (RIP) kinase 1 kinase activity-mediated epithelial cell death.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "18956141"
+  ]
+ },
+ {
+  "id": 1177,
+  "text": "The PRDM1 gene, when combined with the PRDM14 gene, plays an important role during primordial germ cell specification.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "13910150"
+  ]
+ },
+ {
+  "id": 1182,
+  "text": "The Snf1 complex regulates carbon and energy metabolism in baker's yeast (Saccharomyces cerevisiae).",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "14541844"
+  ]
+ },
+ {
+  "id": 1184,
+  "text": "The US health care system can save up to $5 billion if 7% of patients waiting for kidney transplants participate in the optimized national kidney paired donation program.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "16737210"
+  ]
+ },
+ {
+  "id": 1223,
+  "text": "The innate immune response struggles to remove small numbers of parasites.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "5289038"
+  ]
+ },
+ {
+  "id": 1232,
+  "text": "The minor G allele of FOXO3 is related to more severe symptoms of Crohn's Disease.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "13905670"
+  ]
+ },
+ {
+  "id": 1258,
+  "text": "The recruitment of Wdr5 to its target loci depends on Kat8.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "12040627"
+  ]
+ },
+ {
+  "id": 1262,
+  "text": "The repair of Cas9-induced double strand breaks in human DNA is error-prone.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "44172171"
+  ]
+ },
+ {
+  "id": 1265,
+  "text": "The risk of breast cancer among parous women decreases with placental weight of pregnancies.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "37480103"
+  ]
+ },
+ {
+  "id": 1266,
+  "text": "The risk of breast cancer among parous women increases with placental weight of pregnancies, and this association is strongest for premenopausal breast cancer.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "37480103"
+  ]
+ },
+ {
+  "id": 1269,
+  "text": "The risk of female prisoners harming themselves is ten times that of male prisoners.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "13900610"
+  ]
+ },
+ {
+  "id": 1273,
+  "text": "The sliding activity of kinesin-8 protein Kip3 promotes bipolar spindle assembly.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "11041152"
+  ]
+ },
+ {
+  "id": 1297,
+  "text": "There was an estimated 30 million cases of pneumonia in young children worldwide in 2010.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "9167230"
+  ]
+ },
+ {
+  "id": 1303,
+  "text": "Tirasemtiv has no effect on fast-twitch muscle.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "12631697"
+  ]
+ },
+ {
+  "id": 1312,
+  "text": "Transcription factor EB induces transcription of pro-inflammatory cytokines in macrophages infected with Staphylococcus aureus.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "24177706"
+  ]
+ },
+ {
+  "id": 1320,
+  "text": "Transplanted human glial progenitor cells are incapable of forming a neural network with host animals' neurons.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "16284655"
+  ]
+ },
+ {
+  "id": 1327,
+  "text": "Tuberculosis incidence occurs at higher rates in more sparsely populated areas in the UK.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "22194407",
+   "24241932"
+  ]
+ },
+ {
+  "id": 1328,
+  "text": "Tuberculosis-induced granulomas express different immune system protein signatures than the surrounding tissue.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "3475317"
+  ]
+ },
+ {
+  "id": 1333,
+  "text": "Two variants of chromosome 6q21 are associated with radiation therapy-induced second malignancies in pediatric Hodgkin lymphoma patients.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "1649738"
+  ]
+ },
+ {
+  "id": 1341,
+  "text": "Ultrasound guidance significantly reduces the number of traumatic procedures when attempting needle insertion.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "15482274"
+  ]
+ },
+ {
+  "id": 1346,
+  "text": "Upon developing tyrosine-kinase inhibitor resistance, new mutations in epidermal growth factor receptors emerge and cause treatment failure.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "9505402"
+  ]
+ },
+ {
+  "id": 1348,
+  "text": "Upon viral challenge, influenza-specific memory CD4+ T cells greatly enhance the early production of inflammatory chemokines in the lung.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "19005293"
+  ]
+ },
+ {
+  "id": 1351,
+  "text": "Upregulation of dynein in Drosophila neurons increases the number of microtubule plus-ends growing toward the cell body of each neuron.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "28369117"
+  ]
+ },
+ {
+  "id": 1376,
+  "text": "Whole brain radiotherapy increases the occurrence of new brain metastases.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "3944632"
+  ]
+ },
+ {
+  "id": 1379,
+  "text": "Women with a higher birth weight are more likely to develop breast cancer later in life.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "16322674",
+   "17450673",
+   "23557241",
+   "27123743"
+  ]
+ },
+ {
+  "id": 1380,
+  "text": "Women with a lower birth weight are more likely to develop breast cancer later in life.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "16322674",
+   "17450673",
+   "23557241"
+  ]
+ },
+ {
+  "id": 1381,
+  "text": "YAP/TAZ is required in intestinal regeneration in mouse models of ulcerative colitis.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "13481880"
+  ]
+ },
+ {
+  "id": 1382,
+  "text": "aPKCz causes tumour enhancement by affecting glutamine metabolism.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "17755060"
+  ]
+ },
+ {
+  "id": 1386,
+  "text": "cSMAC formation represses weak ligand signalling.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "306006"
+  ]
+ },
+ {
+  "id": 1389,
+  "text": "mTORC2 regulates intracellular cysteine levels through xCT inhibition.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "23895668"
+  ]
+ },
+ {
+  "id": 1404,
+  "text": "siRNA knockdown of A20 slows tumor progression in an in vivo murine xenograft model.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "33370",
+   "38355793"
+  ]
+ },
+ {
+  "id": 1406,
+  "text": "\u03b2-sheet opening occurs during pleurotolysin pore formation.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "2617858"
+  ]
+ }
+]

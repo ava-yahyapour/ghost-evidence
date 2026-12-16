@@ -1,0 +1,15 @@
+{
+ "engine": "vllm",
+ "model": "microsoft/Phi-3.5-mini-instruct",
+ "n_claims": 150,
+ "n_canaries": 8,
+ "generations": 6,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "lam": 0.1,
+ "keep_top": 1,
+ "min_rel": 0.25
+}

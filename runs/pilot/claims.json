@@ -1,0 +1,405 @@
+[
+ {
+  "id": 40,
+  "text": "A diminished ovarian reserve is a very strong indicator of infertility, even in an a priori non-infertile population.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "13497630"
+  ]
+ },
+ {
+  "id": 53,
+  "text": "ALDH1 expression is associated with poorer prognosis in breast cancer.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "45638119"
+  ]
+ },
+ {
+  "id": 116,
+  "text": "Anthrax spores remain deadly until affected areas are decontaminated.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "33872649"
+  ]
+ },
+ {
+  "id": 123,
+  "text": "Antiretroviral therapy increases rates of tuberculosis across a broad range of CD4 strata.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "4883040"
+  ]
+ },
+ {
+  "id": 196,
+  "text": "C2 works synergistically with A-769662 to activate dephosphorylated AMPK.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "19313533"
+  ]
+ },
+ {
+  "id": 200,
+  "text": "CD28 initiates tonic signaling in conventional T cells, which causes an exhaustion phenotype and limited efficiency.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "18231807"
+  ]
+ },
+ {
+  "id": 203,
+  "text": "CD44v6 is not associated with constitutive and reprogrammed cancer stem cells driving cancer metastasis.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "9558539"
+  ]
+ },
+ {
+  "id": 216,
+  "text": "CX3CR1 on the Th2 cells impairs T cell survival",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "21366394"
+  ]
+ },
+ {
+  "id": 227,
+  "text": "Cancers that initially benefit from epidermal growth factor receptor targeted therapies later become refractory through several mechanisms.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "26973393"
+  ]
+ },
+ {
+  "id": 279,
+  "text": "Commelina yellow mottle virus' (ComYMV) genome consists of 7489 baise pairs.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "14376683"
+  ]
+ },
+ {
+  "id": 338,
+  "text": "Dexamethasone decreases risk of postoperative bleeding.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "23349986"
+  ]
+ },
+ {
+  "id": 339,
+  "text": "Dexamethasone increases risk of postoperative bleeding.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "23349986"
+  ]
+ },
+ {
+  "id": 366,
+  "text": "ERAP1 SNPs are epistatic to HLA alleles for ankylosing spondylitis.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "13956305"
+  ]
+ },
+ {
+  "id": 370,
+  "text": "Egr2 regulates the homeostasis of B and T cells.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "1550937"
+  ]
+ },
+ {
+  "id": 379,
+  "text": "Enhanced early production of inflammatory chemokines damages viral control in the lung.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "19005293"
+  ]
+ },
+ {
+  "id": 400,
+  "text": "Exposure to fine particulate air pollution is unrelated to anxiety prevalence.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "791050"
+  ]
+ },
+ {
+  "id": 415,
+  "text": "Female carriers of the Apolipoprotein E4 (APOE4) allele have increased risk for dementia.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "6309659"
+  ]
+ },
+ {
+  "id": 430,
+  "text": "FoxO3a activation in neuronal death is inhibited by reactive oxygen species (ROS).",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "28937856"
+  ]
+ },
+ {
+  "id": 463,
+  "text": "Genomic aberrations of metastases provide information for targeted therapy.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "19736671"
+  ]
+ },
+ {
+  "id": 470,
+  "text": "Glioblastoma multiforme (GBM) is characterized by extensive invasion, rapid growth, necrosis, and angiogenesis.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "12685434"
+  ]
+ },
+ {
+  "id": 566,
+  "text": "In S. cerevisiae, the absence of RNA surveillance pathways reduces sensitivity to high iron conditions.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "16120395"
+  ]
+ },
+ {
+  "id": 674,
+  "text": "LDL cholesterol has no involvement in the development of cardiovascular disease.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "2095573"
+  ]
+ },
+ {
+  "id": 717,
+  "text": "Low nucleosome occupancy correlates with high methylation levels across species.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "17587795"
+  ]
+ },
+ {
+  "id": 718,
+  "text": "Low nucleosome occupancy correlates with low methylation levels across species.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "17587795"
+  ]
+ },
+ {
+  "id": 771,
+  "text": "Metastatic colorectal cancer treated with a single agent fluoropyrimidines resulted in similar efficacy and better quality of life when compared with oxaliplatin-based chemotherapy in elderly patients.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "15476777"
+  ]
+ },
+ {
+  "id": 852,
+  "text": "Non-invasive ventilation use should be decreased if there is inadequate response to conventional treatment.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "13843341"
+  ]
+ },
+ {
+  "id": 858,
+  "text": "Normal expression of RUNX1 causes tumorsupressing effects.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "1982286"
+  ]
+ },
+ {
+  "id": 925,
+  "text": "Patients in stable partnerships progress from HIV to death at the same rate as patients not in partnerships.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "17077004"
+  ]
+ },
+ {
+  "id": 1020,
+  "text": "Rapid up-regulation and higher basal expression of interferon-induced genes increase survival of granule cell neurons that are infected by West Nile virus.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "9433958"
+  ]
+ },
+ {
+  "id": 1031,
+  "text": "Reduction of Rpl38 alters the composition of the Hox gene mRNAs translation in mice without lowering overall protein synthesis.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "12486491"
+  ]
+ },
+ {
+  "id": 1042,
+  "text": "Repressing IL-18 has negative effects on atherosclerotic lesion composition and progression.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "17421851"
+  ]
+ },
+ {
+  "id": 1054,
+  "text": "Risk of cardiovascular events can be cut by a third by using antihypertensive drug therapy among hemodialysis patients.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "10072941"
+  ]
+ },
+ {
+  "id": 1097,
+  "text": "Splenomegaly is observed in knockin mouse lacking the SHP-2 MAPK pathway.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "26851674"
+  ]
+ },
+ {
+  "id": 1130,
+  "text": "T regulatory cells (tTregs) lacking \u03b1v\u03b28 are more adept at suppressing pathogenic T-cell responses during active inflammation.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "17997584"
+  ]
+ },
+ {
+  "id": 1140,
+  "text": "Taking 400mg of \u03b1-tocopheryl acetate helps to prevent prostate cancer.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "12009265"
+  ]
+ },
+ {
+  "id": 1157,
+  "text": "The DESMOND program demonstrates no significant impact on biochemical outcomes.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "12584053"
+  ]
+ },
+ {
+  "id": 1171,
+  "text": "The NF-\u03baB essential modulator gene prevents intestinal inflammation by inhibiting receptor-interacting protein (RIP) kinase 1 kinase activity-mediated epithelial cell death.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "18956141"
+  ]
+ },
+ {
+  "id": 1223,
+  "text": "The innate immune response struggles to remove small numbers of parasites.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "5289038"
+  ]
+ },
+ {
+  "id": 1237,
+  "text": "The most prevalent adverse events to Semaglutide are cardiovascular.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "3654468"
+  ]
+ },
+ {
+  "id": 1239,
+  "text": "The myocardial cell lineage originally develops from cardiac progenitors of exclusively endodermal origin.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "4427392"
+  ]
+ },
+ {
+  "id": 1261,
+  "text": "The removal of reactive oxygen species by activated oncogenes contributes to the increased genomic instability of leukaemia cells.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "13023410"
+  ]
+ },
+ {
+  "id": 1266,
+  "text": "The risk of breast cancer among parous women increases with placental weight of pregnancies, and this association is strongest for premenopausal breast cancer.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "37480103"
+  ]
+ },
+ {
+  "id": 1270,
+  "text": "The risk of male prisoners harming themselves is ten times that of female prisoners.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "13900610"
+  ]
+ },
+ {
+  "id": 1284,
+  "text": "Therapeutics receiving accelerated approval encounter a lower frequency of post-marketing safety events",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "3578380"
+  ]
+ },
+ {
+  "id": 1336,
+  "text": "UCB T cells reduce TCR diversity after transplantation.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "27910499"
+  ]
+ },
+ {
+  "id": 1341,
+  "text": "Ultrasound guidance significantly reduces the number of traumatic procedures when attempting needle insertion.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "15482274"
+  ]
+ },
+ {
+  "id": 1346,
+  "text": "Upon developing tyrosine-kinase inhibitor resistance, new mutations in epidermal growth factor receptors emerge and cause treatment failure.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "9505402"
+  ]
+ },
+ {
+  "id": 1355,
+  "text": "V-9302 inhibits antitumor responses by decreasing cell death and oxidative stress.",
+  "label": "REFUTES",
+  "evidence_ids": [
+   "5256564"
+  ]
+ },
+ {
+  "id": 1379,
+  "text": "Women with a higher birth weight are more likely to develop breast cancer later in life.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "16322674",
+   "17450673",
+   "23557241",
+   "27123743"
+  ]
+ },
+ {
+  "id": 1406,
+  "text": "\u03b2-sheet opening occurs during pleurotolysin pore formation.",
+  "label": "SUPPORTS",
+  "evidence_ids": [
+   "2617858"
+  ]
+ }
+]

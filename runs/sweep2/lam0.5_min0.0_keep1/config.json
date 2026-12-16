@@ -1,0 +1,18 @@
+{
+  "out_dir": "runs/sweep2/lam0.5_min0.0_keep1",
+  "conditions": [
+    "prov_oracle"
+  ],
+  "seeds": [
+    0
+  ],
+  "generations": 3,
+  "k": 5,
+  "candidates": 20,
+  "temperature": 0.7,
+  "max_tokens": 400,
+  "lam": 0.5,
+  "min_rel": 0.0,
+  "keep_top": 1,
+  "retract_canaries_at": null
+}

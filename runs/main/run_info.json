@@ -1,0 +1,15 @@
+{
+ "engine": "vllm",
+ "model": "Qwen/Qwen2.5-7B-Instruct",
+ "n_claims": 150,
+ "n_canaries": 8,
+ "generations": 6,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "lam": 0.1,
+ "keep_top": 1,
+ "min_rel": 0.25
+}

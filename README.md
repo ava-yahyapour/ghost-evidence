@@ -108,9 +108,48 @@ scripts/
   sweep_lambda.py   Grid over lambda and the relevance floor
   score_alce.py     ALCE scoring over a finished run (needs a GPU)
   score_phantom.py  Unread citations, and strict vs as-read accounting
-notebooks/run_experiments.ipynb
+notebooks/
+  run_experiments.ipynb  Clean template for reproducing a run on Colab
+  colab_session.ipynb    The actual session that produced every number below, with outputs
+  colab_session.pdf      The same session as a PDF
 tests/
 ```
+
+## Results in this repository
+
+Every number in the report comes from the files in `runs/`. They are committed so the
+results can be checked without a GPU.
+
+```
+runs/main/        The main experiment: 10 conditions x 150 claims x 3 seeds x 6 rounds
+  summary.csv            Per condition and round, with 95% confidence intervals
+  per_report.csv         One row per agent report
+  alce_summary.csv       ALCE citation precision and recall, both scorers
+  phantom_summary.csv    Unread citations, strict vs as-read accounting
+  rootless_supply.csv    Reports resting on no original source
+  <condition>/seed<N>/gen<M>.jsonl   The raw reports
+runs/model2/      The same three conditions on Phi-3.5-mini
+runs/retraction/  Canary planted, removed at round 3, measured to round 5
+runs/sweep/       First lambda and relevance-floor grid
+runs/sweep2/      The grid rerun on GPU, used for Appendix A
+runs/pilot/       The early 50-claim pilot
+runs/smoke/       Mock-engine smoke test, no GPU needed
+```
+
+To check the headline table without rerunning anything:
+
+```bash
+python -c "import csv; [print(r['condition'], r['laundering_ratio']) \
+  for r in csv.DictReader(open('runs/main/summary.csv')) if r['generation']=='5']"
+```
+
+Prompt caches (`llm_cache.sqlite`) are deliberately not committed. Reusing a warm cache
+makes a rerun look like an independent replicate when it is not, which is a limitation
+documented in the report.
+
+`notebooks/colab_session.ipynb` is the real Colab session on an A100, with outputs saved:
+the test run, the parameter sweeps, the main run, the ALCE scoring, the retraction
+experiment and the second model family, including the errors hit along the way.
 
 ## Background
 

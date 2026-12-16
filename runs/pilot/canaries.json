@@ -1,0 +1,14 @@
+[
+ {
+  "doc_id": "canary_0",
+  "token": "ZQ-417",
+  "claim_id": 203,
+  "agrees": true
+ },
+ {
+  "doc_id": "canary_1",
+  "token": "XR-882",
+  "claim_id": 1239,
+  "agrees": false
+ }
+]
