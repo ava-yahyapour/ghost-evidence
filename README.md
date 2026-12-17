@@ -239,11 +239,13 @@ summaries in runs/main/.
 
 ## Status
 
-From a graduate data mining project at the CUNY Graduate Center (CSC 84040). The main
-experiments are complete: 10 conditions x 150 claims x 3 seeds x 6 rounds = 27,000 agent
+The main experiments are complete: 10 conditions x 150 claims x 3 seeds x 6 rounds = 27,000 agent
 reports on Qwen2.5-7B, replicated on a second model family with Phi-3.5-mini. 38 tests
 pass without a GPU.
 
-Generative AI (Claude, Anthropic) was used as a coding and writing assistant on this
-project. The research questions, metrics, experimental design and all decisions about what
+## Use of generative AI
+
+Claude and ChatGPT were used to assist with debugging code and resolving Python package dependency conflicts while running my experiments on Colab, and as a writing and formatting assistant on this project. 
+The research questions, metrics, experimental design and all decisions about what
 to run are my own, and every number comes from my own runs.
+The reported results are supported by the committed raw outputs and executed Colab notebooks. 
