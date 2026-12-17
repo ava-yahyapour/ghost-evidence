@@ -32,50 +32,103 @@ grounding are checked against ground truth rather than an LLM judge.
 
 ## Provenance-aware retrieval
 
-Standard retrieval returns the five most relevant documents, even when all five rest on the
-same source. Provenance-aware retrieval takes 20 candidates and greedily selects five that
-maximize relevance **plus the share of each candidate's roots not yet covered**. Documents
-that merely restate evidence you already have earn no bonus.
+Provenance-aware retrieval selects five documents from the
+top 20 BM25 candidates. It combines normalized relevance
+with the fraction of each candidate's evidence roots not
+already covered by selected documents.
 
-This is a maximum-coverage selection over evidence provenance, related in spirit to
-Maximal Marginal Relevance but diversifying by *where evidence came from* rather than by
-surface text.
+The method uses a relevance floor of 0.25 and a novelty
+weight of 0.1.
 
-**It does not work as well as MMR.** At round 5 it reaches a laundering ratio of 3.19
-against MMR's 1.59, and grounding of 0.63 against MMR's 0.81. MMR rewards different
-wording, and because AI reports converge on similar phrasing that incidentally pulls human
-abstracts back into the retrieved set (47% AI-retrieved against 96% for this method). The
-one measure where provenance tracking clearly wins is retraction: after a source is
-removed it retains 41% of that source's reach, against 57% for BM25.
+At round 5, provenance-aware retrieval achieves an evidence
+multiplication ratio of 3.185 and grounding of 0.631.
+MMR achieves lower multiplication (1.587) and higher
+grounding (0.809).
+
+In the retraction experiment, provenance-aware retrieval
+retains 41.1% of the pre-removal canary reach, compared
+with 56.2% for BM25. MMR was not evaluated under retraction.
 
 ## Quickstart
 
+Install dependencies and run CPU-based tests:
+
 ```bash
 pip install -e ".[dev]"
-python -m pytest                      # 38 tests, no GPU required
-python scripts/run_pilot.py --engine mock --n-claims 20 --out-dir runs/smoke
-python scripts/run_pilot.py --engine vllm --model Qwen/Qwen2.5-7B-Instruct   # real run
-
-python scripts/sweep_lambda.py --engine vllm   # choose lambda and the relevance floor
-python scripts/run_main.py --all --n-claims 150 --n-canaries 8 \
-       --lam 0.1 --min-rel 0.25 \
-       --engine vllm --model Qwen/Qwen2.5-7B-Instruct       # main run, resumable
-python scripts/score_alce.py --run-dir runs/main            # the headline comparison
-python scripts/score_phantom.py --run-dir runs/main         # unread citations
-python scripts/run_retraction.py --engine vllm --retract-at 3   # RQ4
+python -m pytest
 ```
 
-On Colab, open `notebooks/run_experiments.ipynb`.
+Run a mock-engine smoke test:
 
-- **A100, used for the main experiments. The final retraction experiment was conducted on an NVIDIA L4.** `pip install vllm==0.33.0`, then pass
-  `--engine vllm --model Qwen/Qwen2.5-7B-Instruct`. A 40 GB A100 is enough and an 80 GB one
-  is faster. One condition across 3 seeds and 6 rounds takes about 3 to 4 minutes.
-  The second model family used `--model microsoft/Phi-3.5-mini-instruct --out-dir runs/model2`.
-- **Free T4.** `--engine hf --model Qwen/Qwen2.5-3B-Instruct`. Smaller model, no vLLM, slower.
+```bash
+python scripts/run_pilot.py --engine mock --n-claims 20 \
+  --out-dir runs/reproduced_smoke
+```
 
-Each run writes `summary.csv` (means with 95% confidence intervals), `pilot_figure.png`,
-`go_no_go.txt`, and one JSONL file per condition, seed and generation. Runs resume from
-saved generations; every model call is cached by prompt, model and seed.
+For GPU experiments, install the additional dependencies:
+
+```bash
+pip install vllm==0.33.0 sentence-transformers datasketch
+```
+
+Reproduce the parameter sweep:
+
+```bash
+python scripts/sweep_lambda.py --engine vllm \
+  --lams 0.1 0.25 0.5 1.0 --min-rels 0 0.25 0.5 \
+  --out-dir runs/reproduced_sweep
+```
+
+Reproduce the main experiment:
+
+```bash
+python scripts/run_main.py --all \
+  --n-claims 150 --n-canaries 8 \
+  --seeds 0 1 2 --generations 6 \
+  --lam 0.1 --min-rel 0.25 \
+  --engine vllm --model Qwen/Qwen2.5-7B-Instruct \
+  --out-dir runs/reproduced_main
+```
+
+Evaluate citation support and unread citations:
+
+```bash
+python scripts/score_alce.py --run-dir runs/reproduced_main
+python scripts/score_phantom.py --run-dir runs/reproduced_main
+```
+
+Reproduce the second-model experiment:
+
+```bash
+python scripts/run_main.py --all \
+  --conditions no_feedback bm25 no_citations \
+  --n-claims 150 --n-canaries 8 \
+  --seeds 0 1 2 --generations 6 \
+  --lam 0.1 --min-rel 0.25 \
+  --engine vllm --model microsoft/Phi-3.5-mini-instruct \
+  --out-dir runs/reproduced_model2
+
+python scripts/score_phantom.py --run-dir runs/reproduced_model2
+```
+
+Reproduce the retraction experiment:
+
+```bash
+python scripts/run_retraction.py --engine vllm \
+  --model Qwen/Qwen2.5-7B-Instruct \
+  --n-claims 150 --n-canaries 8 \
+  --seeds 0 1 2 --generations 6 \
+  --lam 0.1 --min-rel 0.25 --retract-at 3 \
+  --out-dir runs/reproduced_retraction
+```
+
+The main experiments were conducted on NVIDIA A100 GPUs.
+The final retraction experiment was conducted on an NVIDIA
+L4 GPU. The executed Colab notebook contains the original
+commands, outputs, and hardware information.
+
+New runs use separate output directories to preserve the
+original experimental evidence.
 
 ## Conditions
 
@@ -86,7 +139,7 @@ saved generations; every model call is cached by prompt, model and seed.
 | `dense` | Embedding retrieval; Dai et al. predict it launders more than BM25 |
 | `prov_oracle` | Provenance-aware selection using logged citations |
 | `prov_realistic` | Provenance reconstructed from report text, as a deployed system must |
-| `prov_unnormalized` | Raw-count coverage bonus, the form that keeps the greedy guarantee |
+| `prov_unnormalized` | Raw-count coverage bonus instead of fractional novelty |
 | `mmr` | Maximal Marginal Relevance: variety by wording, not by evidence |
 | `minhash` | Near-duplicate removal before selection |
 | `source_filter` | Agent-written documents blocked outright |
@@ -106,13 +159,13 @@ src/ghost_evidence/
   llm.py          vLLM / transformers / mock engines behind one interface, with caching
   loop.py         The generation loop, resumable
   analyze.py      Metrics tables, cluster bootstrap CIs, figures, go/no-go checks
-  alce.py         ALCE-style citation precision and recall, faithful-but-ungrounded
+  alce.py         ALCE-inspired claim-level citation-support proxies, faithful-but-ungrounded
 scripts/
   run_pilot.py      Small early run, 50 claims and 3 rounds
   run_main.py       The main run, one condition per invocation, resumable
   run_retraction.py Plant a canary, remove it mid-run, measure what survives
   sweep_lambda.py   Grid over lambda and the relevance floor
-  score_alce.py     ALCE scoring over a finished run (needs a GPU)
+  score_alce.py     Claim-level citation-support scoring over a finished run (needs a GPU)
   score_phantom.py  Unread citations, and strict vs as-read accounting
 notebooks/
   run_experiments.ipynb  Clean template for reproducing a run on Colab
@@ -134,7 +187,7 @@ runs/main/        The main experiment: 10 conditions x 150 claims x 3 seeds x 6 
   phantom_summary.csv    Unread citations, strict vs as-read accounting
   rootless_supply.csv    Reports resting on no original source
   <condition>/seed<N>/gen<M>.jsonl   The raw reports
-runs/model2/      The same three conditions on Phi-3.5-mini
+runs/model2/      BM25, no-feedback control, and citation stripping on Phi-3.5-mini
 runs/retraction/  Canary planted, removed at round 3, measured to round 5
 runs/sweep/       First lambda and relevance-floor grid
 runs/sweep2/      The grid rerun on GPU, used for Appendix A
@@ -153,22 +206,36 @@ Prompt caches (`llm_cache.sqlite`) are deliberately not committed. Reusing a war
 makes a rerun look like an independent replicate when it is not, which is a limitation
 documented in the report.
 
-`notebooks/colab_session.ipynb` is the real Colab session on an A100, with outputs saved:
+`notebooks/colab_session.ipynb` is the real Colab session, with outputs saved:
 the test run, the parameter sweeps, the main run, the ALCE scoring, the retraction
 experiment and the second model family, including the errors hit along the way.
+
+## Reproducing the paper figures
+
+All result figures are generated from saved experimental
+CSV files. No GPU or additional model inference is required.
+
+```bash
+pip install matplotlib
+python figures/figs.py
+python figures/fig_loop.py
+```
+
+The generated PDF figures are saved in the figures directory.
+The input CSV files are identical to the final experiment
+summaries in runs/main/.
 
 ## Background
 
 - Chen et al., [Spiral of Silence](https://aclanthology.org/2024.acl-long.798) (ACL 2024) —
   LLM text fed back into a retrieval corpus displaces human text. Measures what is
   retrieved, not whether citations remain independently grounded.
-- [Dead Science Walking](https://arxiv.org/abs/2606.04220) (ICML 2026) — defines
+- [Dead Science Walking](https://arxiv.org/abs/2606.04220) (ICML 2026 AI4Science Workshop) — defines
   replication laundering and ghost evidence accumulation, and calls for empirical measurement.
 - Dai et al., [Neural Retrievers are Biased Towards LLM-Generated Content](https://arxiv.org/abs/2310.20501v3)
   (KDD 2024) — predicts dense retrieval should launder more than BM25.
 - Wadden et al., [SciFact](https://aclanthology.org/2020.emnlp-main.609) (EMNLP 2020) — the corpus.
-- Gao et al., [ALCE](https://arxiv.org/abs/2305.14627) (EMNLP 2023) — standard citation
-  evaluation, which scores a laundered citation as correct.
+- Gao et al., [ALCE](https://arxiv.org/abs/2305.14627) (EMNLP 2023) — citation evaluation focused on local support rather than underlying evidence ancestry.
 
 ## Status
 
