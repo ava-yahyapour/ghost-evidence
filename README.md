@@ -67,7 +67,7 @@ python scripts/run_retraction.py --engine vllm --retract-at 3   # RQ4
 
 On Colab, open `notebooks/run_experiments.ipynb`.
 
-- **A100, which is what every reported run used.** `pip install vllm==0.33.0`, then pass
+- **A100, used for the main experiments. The final retraction experiment was conducted on an NVIDIA L4.** `pip install vllm==0.33.0`, then pass
   `--engine vllm --model Qwen/Qwen2.5-7B-Instruct`. A 40 GB A100 is enough and an 80 GB one
   is faster. One condition across 3 seeds and 6 rounds takes about 3 to 4 minutes.
   The second model family used `--model microsoft/Phi-3.5-mini-instruct --out-dir runs/model2`.
