@@ -1,25 +1,4 @@
-"""The main experiment, run one condition at a time so a disconnect costs almost nothing.
-
-Free Colab takes the GPU back without warning. The full experiment is a few
-hours, so running it as one job means a disconnect at the ninety minute mark
-loses ninety minutes. This script runs one condition per invocation instead, and
-every round is written to disk as it finishes, so a restart picks up exactly
-where it stopped. Nothing is ever recomputed.
-
-Run them one after another. Each prints what is left to do.
-
-    python scripts/run_main.py --condition bm25
-    python scripts/run_main.py --condition no_feedback
-    python scripts/run_main.py --condition prov_oracle --lam 0.25 --min-rel 0.5
-    ...
-
-Or let it work through everything it has not done yet, which is safe to re-run
-after a disconnect:
-
-    python scripts/run_main.py --all
-
-Use the lambda and min-rel that sweep_lambda.py chose. The defaults here are the
-pilot's, which are known to be wrong.
+"""Small end-to-end run to check the pipeline before spending GPU time on it.
 """
 
 import argparse
