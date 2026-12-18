@@ -15,7 +15,7 @@ is then traced back through the citation graph to the human abstracts it rests o
 
 | Metric | Definition |
 | --- | --- |
-| **Laundering ratio** | How many times, on average, each independent source is counted across a report's citations. `1.0` = no double counting; the example above = `3.0` |
+| **Laundering ratio** | How many times, on average, each independent source is counted across a report's citations. `1.0` = no double counting |
 | **Ghost-citation rate** | Share of citations whose roots contain no gold evidence for the claim |
 | **Grounded support** | Whether a report rests on at least one gold evidence abstract |
 | **Canary spread** | How far planted fictional claims (unique tokens such as `ZQ-417`) travel |
@@ -234,7 +234,7 @@ summaries in runs/main/.
 ## Status
 
 The main experiments are complete: 10 conditions x 150 claims x 3 seeds x 6 rounds = 27,000 agent
-reports on Qwen2.5-7B, replicated on a second model family with Phi-3.5-mini. 38 tests
+reports on Qwen2.5-7B, only three conditions were replicated using Phi-3.5-mini on a second model family with Phi-3.5-mini. 38 tests
 pass without a GPU.
 
 ## Use of generative AI
