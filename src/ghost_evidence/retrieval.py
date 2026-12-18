@@ -1,11 +1,11 @@
-"""All the ways of picking which five documents an agent sees.
+"""Retrieval methods used in the experiments.
 
-Holds a small dependency-free BM25, MMR, near-duplicate removal, and the
-provenance-aware selection this project proposes. Every method reranks the same BM25
-candidate pool, so the only thing that differs between conditions is the reranking
-step. The index is rebuilt each generation because the visible corpus changes.
+Includes BM25, dense retrieval, MMR, near-duplicate removal,
+and provenance-aware selection.
+
+MMR and provenance-aware selection use BM25 candidates.
+Dense retrieval uses embedding similarity.
 """
-
 import math
 import re
 from collections import Counter, defaultdict
