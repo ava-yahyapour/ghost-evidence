@@ -1,11 +1,4 @@
 """The main experiment, run one condition per invocation.
-
-Every round is written to disk as it finishes, so an interrupted run resumes exactly
-where it stopped and nothing is recomputed. Passing --all works through whatever has
-not been done yet.
-
-Use the lambda and relevance floor that sweep_lambda.py chose. The defaults here are
-the pilot's, which are known to be wrong.
 """
 
 import argparse
