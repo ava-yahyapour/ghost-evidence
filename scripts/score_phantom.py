@@ -1,21 +1,11 @@
-"""Counts citations to papers the agent was never shown, and recounts everything as a reader would.
+"""Analyze citations to documents the agent was not given.
 
-agent.py keeps only the citations whose ID was among the documents the agent was
-handed, and records the rest as a count in n_invalid_citations. That measures what
-evidence the agent actually used. It does not measure how well supported the claim
-looks to someone reading the report, because a reader who sees [39984099] assumes
-the agent read that paper.
+Strict scoring uses only retained citations.
+As-read scoring also includes valid document IDs recovered
+from the report text.
 
-So every number here is reported twice.
-
-    strict      only citations to documents the agent was handed
-    as read     every citation the report makes, including those pointing at
-                documents the agent never saw
-
-Two limits. The count in n_invalid_citations is exact, because the pipeline saved it.
-The identities were not saved, so this script recovers them by re-reading each
-report's text for bracketed IDs, and recovery can miss some. The script prints how
-much it recovered, so the as-read numbers are a floor.
+The original pipeline saves the number of invalid citations
+but not all their IDs, so some citations may not be recovered.
 """
 
 import argparse
