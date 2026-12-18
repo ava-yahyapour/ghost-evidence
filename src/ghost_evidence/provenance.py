@@ -1,9 +1,8 @@
-"""Traces every document back to the original human papers underneath it.
+"""Trace documents back to their original evidence sources.
 
-A document's roots are the human or canary documents it ultimately rests on. A human
-abstract is its own root; an AI report inherits the roots of everything it cites.
-Reports may only cite earlier generations, so the graph is acyclic and roots can be
-computed in one pass in creation order.
+Human abstracts and canaries are treated as their own roots.
+AI reports inherit the roots of their cited documents.
+Roots are computed in generation order.
 """
 
 from .schema import AI
