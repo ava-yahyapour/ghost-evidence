@@ -1,7 +1,10 @@
-"""Model engines: vLLM (fast, GPU), Hugging Face transformers (fallback), and a mock for tests.
+"""Runs the model, and caches what it returns.
 
-Every engine takes a batch of chat conversations and returns one string per conversation.
-CachedEngine stores outputs in SQLite so reruns and analysis cost nothing.
+Every engine takes a batch of chat conversations and returns one string per
+conversation, so the rest of the code does not care which is in use. vLLM is used
+for real runs, Hugging Face transformers as a fallback, and a mock engine in tests.
+CachedEngine stores outputs in SQLite keyed by prompt, so rescoring a finished run
+costs nothing.
 """
 
 import hashlib

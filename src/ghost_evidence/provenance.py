@@ -1,8 +1,9 @@
-"""Citation graph and root propagation.
+"""Traces every document back to the original human papers underneath it.
 
-A document's roots are the human or canary documents it ultimately rests on.
-Reports may only cite documents from earlier generations, so the graph is acyclic
-and roots can be computed in one pass in creation order.
+A document's roots are the human or canary documents it ultimately rests on. A human
+abstract is its own root; an AI report inherits the roots of everything it cites.
+Reports may only cite earlier generations, so the graph is acyclic and roots can be
+computed in one pass in creation order.
 """
 
 from .schema import AI

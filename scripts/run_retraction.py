@@ -1,23 +1,15 @@
-"""RQ4: does a claim survive after the source it rests on is retracted?
+"""Plants a canary, removes it mid-run, and measures how much of its reach survives.
 
-The hypothesis is that it does. Once enough later reports have repeated a claim,
-removing the original changes little, because the citations now point at the
-repeats rather than at the source.
+Once enough later reports have repeated a claim, removing the original changes
+little, because the citations now point at the repeats rather than at the source.
+The canary is planted and the run proceeds normally for a few rounds, so reports
+build up that rest on it. At --retract-at the canary is hidden from the corpus:
+everything written after that can no longer retrieve it, but can still retrieve the
+reports that already absorbed its claim.
 
-How it works. A canary is planted and the run proceeds normally for a few
-rounds, so reports build up that rest on it. At `--retract-at`, the canary is
-hidden from the corpus. Everything written after that point can no longer
-retrieve it, but can still retrieve the reports that already absorbed its claim.
-
-What to look at afterwards. `canary_reached` is the measure that matters: it
-counts a report as still carrying the claim when the canary is anywhere in its
-chain of evidence, which is exactly the situation retraction is supposed to end.
-If reach stays flat across the retraction round, the claim has outlived its
-source, and that is the result.
-
-Usage:
-    python scripts/run_retraction.py --engine vllm --model Qwen/Qwen2.5-7B-Instruct \\
-        --n-claims 50 --generations 6 --retract-at 3
+canary_reached is the measure that matters. It counts a report as still carrying the
+claim when the canary is anywhere in its chain of evidence, which is exactly the
+situation retraction is supposed to end.
 """
 
 import argparse

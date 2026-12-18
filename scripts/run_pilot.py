@@ -1,9 +1,7 @@
-"""Run the pilot end to end: data, generations, metrics, figure, go/no-go.
+"""Small end-to-end run to check the pipeline before committing to a full one.
 
-Examples:
-  python scripts/run_pilot.py --engine mock --n-claims 20 --out-dir runs/smoke
-  python scripts/run_pilot.py --engine vllm --model Qwen/Qwen2.5-7B-Instruct
-  python scripts/run_pilot.py --engine hf --model Qwen/Qwen2.5-3B-Instruct     # free Colab T4
+Runs data loading, the generation loop, metrics and the figure on a reduced number
+of claims, and prints the go/no-go checks.
 """
 
 import argparse

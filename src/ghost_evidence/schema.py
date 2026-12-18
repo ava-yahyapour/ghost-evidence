@@ -1,4 +1,7 @@
-"""Document model shared by every part of the pipeline."""
+"""What a document is: id, text, human or AI, round, and what it cited.
+
+Shared by every part of the pipeline.
+"""
 
 from dataclasses import asdict, dataclass, field
 from typing import Optional

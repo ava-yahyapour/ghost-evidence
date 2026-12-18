@@ -1,7 +1,8 @@
-"""The generation loop: agents answer claims, reports join the corpus, repeat.
+"""Runs the rounds: the agent answers, its report rejoins the corpus, repeat.
 
-Each (condition, seed) pair is an independent world with its own corpus history.
-Every generation is saved to its own file, so an interrupted run resumes where it stopped.
+Each condition and seed pair is an independent world with its own corpus history.
+Every generation is written to its own file as it finishes, so an interrupted run
+resumes where it stopped and nothing is recomputed.
 """
 
 import dataclasses

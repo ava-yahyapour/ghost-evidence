@@ -1,4 +1,9 @@
-"""The minimal research agent: prompt building and response parsing."""
+"""Builds the prompt, reads the model's reply, and extracts the verdict and citations.
+
+Only citations naming a document the agent was actually handed are kept. The rest
+are recorded as a count in n_invalid_citations, so what the agent used and what it
+printed can be told apart later.
+"""
 
 import json
 import re

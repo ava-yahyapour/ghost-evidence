@@ -1,4 +1,8 @@
-"""Versioned corpus: generation g only sees AI reports from earlier generations."""
+"""The library of documents, versioned by round so a report can only see earlier ones.
+
+Generation g sees the original corpus plus AI reports from generations before it.
+This is what keeps the citation graph acyclic.
+"""
 
 from .schema import AI
 

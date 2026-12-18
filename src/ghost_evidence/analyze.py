@@ -1,5 +1,9 @@
-"""Turn saved runs into per-report metrics, summaries with confidence intervals,
-the pilot figure, and the go/no-go checks."""
+"""Turns raw runs into the summary tables with confidence intervals, and the figures.
+
+Reads the saved per-generation files, computes per-report metrics, aggregates them
+by condition and round with 95% bootstrap confidence intervals, and writes the CSVs
+the paper draws from.
+"""
 
 import json
 from pathlib import Path

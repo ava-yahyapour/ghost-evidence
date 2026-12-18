@@ -1,28 +1,19 @@
-"""Sweep lambda for provenance-aware retrieval, and show the trade-off it controls.
+"""Tries several values of lambda and the relevance floor, and prints the trade-off.
 
-The pilot ran with lambda fixed at 1.0 and no relevance floor. Because the
-relevance term never exceeds 1, a full novelty bonus of 1.0 was worth as much as
-the entire relevance range, so a weakly matching document with fresh roots beat
-the correct paper once that paper's root was already covered. Grounding fell from
-0.86 to 0.26 and the gold abstract stopped being retrieved in 46 of 50 claims.
+The pilot ran with lambda at 1.0 and no relevance floor. Because the relevance term
+never exceeds 1, a full novelty bonus was worth as much as the entire relevance
+range, so a weakly matching document with fresh roots beat the correct paper once
+that paper's root was already covered. Grounding fell from 0.86 to 0.26 and the gold
+abstract stopped being retrieved in 46 of 50 claims.
 
-This script runs the same claims at several values of lambda and several values
-of the relevance floor, and prints laundering ratio against grounding for each.
-The setting to pick is the lowest laundering ratio that does not cost grounding.
+This script runs the same claims across a grid of lambda and floor values and prints
+laundering ratio against grounding for each. The setting to pick is the lowest
+laundering ratio that does not cost grounding.
 
-The floor is the setting that matters. keep_top on its own does not fix the
-collapse, because in the pilot the top match was itself an earlier AI report in
-45 of 50 claims, so protecting the top match protected the report. That is why
-min_rel is swept here and keep_top is held at 1.
-
-Every number in the grid is a full run, so keep the grid small on a slow GPU and
-widen it with the flags once a shape is visible. Nothing is recomputed between
-runs, because the model's answers are cached by prompt.
-
-Usage:
-    python scripts/sweep_lambda.py --engine mock --n-claims 20
-    python scripts/sweep_lambda.py --engine vllm --model Qwen/Qwen2.5-7B-Instruct
-    python scripts/sweep_lambda.py --engine vllm --lams 0.1 0.25 0.5 1.0 --min-rels 0 0.25 0.5 0.75
+The floor is what matters. keep_top alone does not fix the collapse, because in the
+pilot the top match was itself an earlier AI report in 45 of 50 claims, so protecting
+the top match protected the report. That is why min_rel is swept and keep_top is
+held at 1.
 """
 
 import argparse

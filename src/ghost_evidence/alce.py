@@ -1,19 +1,17 @@
-"""ALCE-style citation checking, alongside the grounding measures.
+"""ALCE-style citation checking, and the grounding measures it cannot see.
 
-ALCE (Gao et al., EMNLP 2023) asks one question of every citation: does the
-cited document support the sentence it is attached to? It never asks what that
-document itself rests on. A laundered citation therefore passes ALCE, because
-the cited report genuinely does say what the agent claims.
+ALCE (Gao et al., EMNLP 2023) asks one question of every citation: does the cited
+document support the sentence it is attached to? It never asks what that document
+itself rests on, so a laundered citation passes, because the cited report genuinely
+does say what the agent claims.
 
-This module computes ALCE-style citation precision and recall alongside the
-grounding measures in `metrics.py`, so the two can be compared directly. Where
-ALCE stays high while grounding falls, the citations are faithful but
-ungrounded.
+This module computes ALCE citation precision and recall next to the grounding
+measures in metrics.py, so the two can be compared directly. Where ALCE stays high
+while grounding falls, the citations are faithful but ungrounded.
 
-Two scorers are provided. The default is a lexical entailment stand-in with no
-model dependency, so it runs anywhere and is deterministic. `nli_supports` uses
-a real entailment model when one is installed, and the main run reports both,
-so the finding does not rest on the cheap scorer alone.
+Two scorers are provided: a lexical stand-in with no model dependency, and
+nli_supports, which uses a real entailment model. Both are reported, so the finding
+does not rest on one scorer.
 """
 
 from .retrieval import tokenize

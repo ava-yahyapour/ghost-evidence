@@ -1,7 +1,9 @@
-"""Retrieval: a small dependency-free BM25, and provenance-aware selection.
+"""All the ways of picking which five documents an agent sees.
 
-The index is rebuilt every generation because the visible corpus changes.
-SciFact plus a few hundred reports is small, so this takes about a second.
+Holds a small dependency-free BM25, MMR, near-duplicate removal, and the
+provenance-aware selection this project proposes. Every method reranks the same BM25
+candidate pool, so the only thing that differs between conditions is the reranking
+step. The index is rebuilt each generation because the visible corpus changes.
 """
 
 import math

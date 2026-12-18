@@ -1,16 +1,13 @@
-"""Score a finished run with ALCE-style citation checking.
+"""Scores a finished run with ALCE-style citation checking.
 
-ALCE asks only whether each cited document supports the sentence attached to
-it. The grounding measure asks what that document itself rests on. Where ALCE
-stays high while grounding falls, the standard way of checking citations does
-not detect the problem.
+ALCE asks only whether each cited document supports the sentence attached to it. The
+grounding measure asks what that document itself rests on. Where ALCE stays high
+while grounding falls, the standard way of checking citations does not detect the
+problem.
 
-Runs both scorers by default: a small entailment model, which is close to what
-ALCE does, and a word-overlap stand-in that needs no download. Reporting both
-shows the finding does not depend on which scorer is used.
-
-Usage:
-    python scripts/score_alce.py --run-dir runs/main --scorer both
+Both scorers run by default: an entailment model, which is close to what ALCE does,
+and a word-overlap stand-in that needs no download. Reporting both shows the finding
+does not depend on which scorer is used.
 """
 
 import argparse

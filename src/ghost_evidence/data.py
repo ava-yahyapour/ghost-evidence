@@ -1,4 +1,8 @@
-"""Load SciFact, select claims, and build canary documents."""
+"""Loads SciFact, selects the claims, and builds the canary documents.
+
+The same claims are used in every condition and every round, so conditions differ
+only in how documents are retrieved.
+"""
 
 import json
 import random

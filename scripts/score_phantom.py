@@ -1,27 +1,21 @@
-"""Count the citations an agent made to papers it was never shown, and recount
-grounding and laundering the way a reader of the report would count them.
+"""Counts citations to papers the agent was never shown, and recounts everything as a reader would.
 
-agent.py keeps only the citations whose ID was in the set of documents the
-agent was handed, and records the rest as a count in n_invalid_citations. That
-measures what evidence the agent actually used. It does not measure how well
-supported the claim looks to somebody reading the report, because a reader who
-sees [39984099] assumes the agent read that paper.
+agent.py keeps only the citations whose ID was among the documents the agent was
+handed, and records the rest as a count in n_invalid_citations. That measures what
+evidence the agent actually used. It does not measure how well supported the claim
+looks to someone reading the report, because a reader who sees [39984099] assumes
+the agent read that paper.
 
-So every number here is reported twice.
+So every number here is reported twice:
 
-    strict      only citations to documents the agent was handed (what the
-                pipeline already does)
-    as read     every citation the report makes, including the ones pointing at
+    strict      only citations to documents the agent was handed
+    as read     every citation the report makes, including those pointing at
                 documents the agent never saw
 
-Two limits worth knowing. The count in n_invalid_citations is exact, because the
-pipeline saved it. The identities of those citations were not saved, so this
-script recovers them by re-reading each report's text for bracketed IDs. The
-agent can also return citations in a JSON field that was never written to disk,
-so recovery can miss some. The script prints how much of n_invalid_citations it
-managed to recover, and the "as read" numbers are therefore a floor.
-
-    python scripts/score_phantom.py --run-dir runs/main
+Two limits. The count in n_invalid_citations is exact, because the pipeline saved it.
+The identities were not saved, so this script recovers them by re-reading each
+report's text for bracketed IDs, and recovery can miss some. The script prints how
+much it recovered, so the as-read numbers are a floor.
 """
 
 import argparse

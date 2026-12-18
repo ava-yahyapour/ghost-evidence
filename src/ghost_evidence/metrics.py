@@ -1,4 +1,10 @@
-"""Per-report metrics computed from a finished run."""
+"""Computes evidence multiplication and grounding for each report.
+
+Multiplication is the sum of each citation's root-set size divided by the size of
+their union, so it is 1.0 when no original source is counted twice. A report is
+grounded when that root union intersects the gold evidence for its claim. Reports
+whose root union is empty are excluded and counted separately.
+"""
 
 from .schema import AI
 
