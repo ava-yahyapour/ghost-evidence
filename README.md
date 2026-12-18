@@ -233,9 +233,7 @@ summaries in runs/main/.
 
 ## Status
 
-The main experiments are complete: 10 conditions x 150 claims x 3 seeds x 6 rounds = 27,000 agent
-reports on Qwen2.5-7B, only three conditions were replicated using Phi-3.5-mini on a second model family with Phi-3.5-mini. 38 tests
-pass without a GPU.
+The main experiments are complete: 10 conditions x 150 claims x 3 seeds x 6 rounds = 27,000 saved agent reports using Qwen2.5-7B. Three conditions were also evaluated using Phi-3.5-mini, producing 8,100 additional reports.
 
 ## Use of generative AI
 
