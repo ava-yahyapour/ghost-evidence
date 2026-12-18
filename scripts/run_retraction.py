@@ -3,8 +3,8 @@
 Once enough later reports have repeated a claim, removing the original changes
 little, because the citations now point at the repeats rather than at the source.
 The canary is planted and the run proceeds normally for a few rounds, so reports
-build up that rest on it. At --retract-at the canary is hidden from the corpus:
-everything written after that can no longer retrieve it, but can still retrieve the
+build up that rest on it. At --retract-at the canary is hidden from the corpus.
+Everything written after that can no longer retrieve it, but can still retrieve the
 reports that already absorbed its claim.
 
 canary_reached is the measure that matters. It counts a report as still carrying the

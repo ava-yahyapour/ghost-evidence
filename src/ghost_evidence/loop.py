@@ -1,4 +1,5 @@
-"""Runs the rounds: the agent answers, its report rejoins the corpus, repeat.
+"""Runs the rounds, where the agent answers, its report rejoins the corpus, and the
+whole thing repeats.
 
 Each condition and seed pair is an independent world with its own corpus history.
 Every generation is written to its own file as it finishes, so an interrupted run

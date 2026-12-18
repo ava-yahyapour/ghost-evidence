@@ -1,4 +1,5 @@
-"""What a document is: id, text, human or AI, round, and what it cited.
+"""What a document is, namely its id, text, whether it is human or AI, its round, and
+what it cited.
 
 Shared by every part of the pipeline.
 """

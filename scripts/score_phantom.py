@@ -6,7 +6,7 @@ evidence the agent actually used. It does not measure how well supported the cla
 looks to someone reading the report, because a reader who sees [39984099] assumes
 the agent read that paper.
 
-So every number here is reported twice:
+So every number here is reported twice.
 
     strict      only citations to documents the agent was handed
     as read     every citation the report makes, including those pointing at

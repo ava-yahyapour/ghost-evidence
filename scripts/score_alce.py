@@ -5,8 +5,8 @@ grounding measure asks what that document itself rests on. Where ALCE stays high
 while grounding falls, the standard way of checking citations does not detect the
 problem.
 
-Both scorers run by default: an entailment model, which is close to what ALCE does,
-and a word-overlap stand-in that needs no download. Reporting both shows the finding
+Both scorers run by default. One is an entailment model, close to what ALCE does,
+and the other a word-overlap stand-in that needs no download. Reporting both shows the finding
 does not depend on which scorer is used.
 """
 
